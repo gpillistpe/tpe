@@ -809,7 +809,7 @@ body.exercise-two #basicDescription{
         <div class="language-entry-row"><span id="greekClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="languageInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Πληκτρολόγησε εδώ..." aria-describedby="languageStatus"><span id="languageMixedSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες ελληνικά και αγγλικά γράμματα" hidden>😊</span><span class="exercise2-letter-hint" aria-label="Κεφαλαία γράμματα">Π Σ Θ</span></div>
         <div id="shiftLowerArea" class="shift-lower-area" hidden>
           <label for="shiftLowerInput">Μικρά γράμματα (χωρίς ΣΙΦΤ):</label>
-          <div class="language-entry-row"><span id="englishClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="shiftLowerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε όσα μικρά θέλεις"><span id="languageEnglishSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες αγγλικό γράμμα" hidden>😊</span><span class="exercise2-letter-hint" aria-label="Μικρά γράμματα">π σ θ</span></div>
+          <div class="language-entry-row"><span id="englishClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="shiftLowerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε όσα μικρά θέλεις"><span id="languageEnglishSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες αγγλικό γράμμα" hidden>😊</span><span class="exercise2-letter-hint" aria-label="Αγγλικά μικρά γράμματα">a b c</span></div>
         </div>
         <div class="language-status" id="languageStatus" role="status" aria-live="polite">Πάτησε πρώτα ΑΛΤ + ΣΙΦΤ.</div>
       </div>
@@ -1013,7 +1013,7 @@ function refreshLanguageMixedSmile(){
   const upper=languageInput.value;
   const lower=document.getElementById('shiftLowerInput').value;
   const greekUpper=section==='language'?/[ΠΣΘ]/.test(upper):/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
-  const englishLower=section==='language'?/[πσθ]/.test(lower):/[A-Za-z]/.test(lower);
+  const englishLower=section==='language'?/[abc]/.test(lower):/[A-Za-z]/.test(lower);
   // Άσκηση 3: κάθε πεδίο επιβραβεύεται ανεξάρτητα μόλις γραφτεί σωστό σίγμα.
   const sigmaUpper=/[ΣS]/.test(upper);
   const sigmaLower=/[σs]/.test(lower);
@@ -1161,13 +1161,13 @@ function renderBasic(){
     basicDescription.textContent='Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.';
     document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Κεφαλαία:';
     languageInput.placeholder='Γράψε Π, Σ ή Θ';
-    document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Μικρά:';
-    shiftLowerInput.placeholder='Γράψε π, σ ή θ';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Αγγλικά μικρά:';
+    shiftLowerInput.placeholder='Γράψε a, b ή c';
     languageInput.readOnly=false;
     shiftLowerInput.readOnly=false;
     shiftLowerArea.hidden=false;
     languageTrial.style.display='flex';
-    keyInstruction.textContent='Γράψε Π Σ Θ επάνω και π σ θ κάτω';
+    keyInstruction.textContent='Γράψε Π Σ Θ επάνω και a b c κάτω';
     tipicon.textContent='ΑΒΓ / ABC';
     if(!languageComboReady){keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');}
     setLanguageStatus('');
@@ -1262,11 +1262,11 @@ function basicLanguageInput(){
   const english=(value.match(/[A-Za-z]/g)||[]).length;
   if(section==='language'){
     const greekUpper=/[ΠΣΘ]/.test(languageInput.value);
-    const englishLower=/[πσθ]/.test(shiftLowerInput.value);
+    const englishLower=/[abc]/.test(shiftLowerInput.value);
     if(greekUpper&&englishLower){
       setLanguageStatus('Μπράβο! Έγραψες σωστά και στα δύο πλαίσια. 😊','good');
     }else{
-      setLanguageStatus(greekUpper?'Τώρα γράψε π, σ ή θ στο κάτω πλαίσιο.':
+      setLanguageStatus(greekUpper?'Τώρα γράψε a, b ή c στο κάτω πλαίσιο.':
         englishLower?'Τώρα γράψε Π, Σ ή Θ στο επάνω πλαίσιο.':
         '');
     }
@@ -1299,7 +1299,7 @@ languageInput.addEventListener('input',e=>{
 // Άσκηση 2: προστασία ακόμη και από αυτόματη συμπλήρωση/μη τυπική εισαγωγή.
 function enforceExerciseTwoLetters(){
   if(section!=='language')return;
-  for(const [field,allowed] of [[languageInput,/[^ΠΣΘ]/g],[shiftLowerInput,/[^πσθ]/g]]){
+  for(const [field,allowed] of [[languageInput,/[^ΠΣΘ]/g],[shiftLowerInput,/[^abc]/g]]){
     const cleaned=field.value.replace(allowed,'');
     if(cleaned!==field.value)field.value=cleaned;
   }
@@ -1444,10 +1444,10 @@ window.addEventListener('keydown',e=>{
       languageInput.focus();
     if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
       const greekField=e.target===languageInput;
-      const correct=greekField?/^[ΠΣΘ]$/.test(e.key):/^[πσθ]$/.test(e.key);
+      const correct=greekField?/^[ΠΣΘ]$/.test(e.key):/^[abc]$/.test(e.key);
       if(!correct){
         e.preventDefault();
-        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο π, σ, θ.','wrong');
+        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο a, b, c.','wrong');
       }
     }
     return;
@@ -1516,10 +1516,10 @@ document.addEventListener('beforeinput',e=>{
   if(section==='language' && (e.target===languageInput||e.target===shiftLowerInput)){
     if(e.inputType?.startsWith('insert') && e.data){
       const greekField=e.target===languageInput;
-      const correct=greekField?/^[ΠΣΘ]+$/.test(e.data):/^[πσθ]+$/.test(e.data);
+      const correct=greekField?/^[ΠΣΘ]+$/.test(e.data):/^[abc]+$/.test(e.data);
       if(!correct){
         e.preventDefault();
-        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο π, σ, θ.','wrong');
+        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο a, b, c.','wrong');
       }
     }
     return;
