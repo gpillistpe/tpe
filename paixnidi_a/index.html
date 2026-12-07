@@ -750,6 +750,23 @@ body.basic .field-click-guide:not([hidden]){display:inline-flex}
 /* Μόνιμη ευδιάκριτη προειδοποίηση αποκλειστικά στην Άσκηση 2. */
 .basic-guide #capsOffWarning{color:#d30000;font-weight:1000;font-size:clamp(15px,2.1vw,22px);line-height:1.16;text-align:center;text-shadow:0 1px 0 #fff;letter-spacing:.015em}
 .basic-guide #capsOffWarning[hidden]{display:none!important}
+/* Άσκηση 2: μικρή οδηγία ακριβώς κάτω από το πληκτρολόγιο,
+   και γράμματα-στόχοι δεξιά από τα αντίστοιχα πεδία. */
+.exercise2-letter-hint{display:none}
+body.exercise-two .exercise2-letter-hint{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 75px;white-space:nowrap;font:800 21px Arial,'DejaVu Sans',sans-serif;
+  color:#183e6b;letter-spacing:2px
+}
+body.exercise-two #basicDescription{
+  font-family:Arial,'DejaVu Sans',sans-serif;
+  font-size:12px!important;font-weight:700;line-height:1.3;
+  text-align:center;margin:0;padding:2px 6px;max-width:100%;
+  color:#17436b
+}
+@media(max-width:600px){
+  body.exercise-two .exercise2-letter-hint{flex-basis:54px;font-size:15px;letter-spacing:0}
+}
 </style>
 </head>
 <body>
@@ -789,10 +806,10 @@ body.basic .field-click-guide:not([hidden]){display:inline-flex}
       </div>
       <div class="language-trial" id="languageTrial">
         <label for="languageInput">Δοκίμασε να γράψεις γράμματα εδώ:</label>
-        <div class="language-entry-row"><span id="greekClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="languageInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Πληκτρολόγησε εδώ..." aria-describedby="languageStatus"><span id="languageMixedSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες ελληνικά και αγγλικά γράμματα" hidden>😊</span></div>
+        <div class="language-entry-row"><span id="greekClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="languageInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Πληκτρολόγησε εδώ..." aria-describedby="languageStatus"><span id="languageMixedSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες ελληνικά και αγγλικά γράμματα" hidden>😊</span><span class="exercise2-letter-hint" aria-label="Κεφαλαία γράμματα">Π Σ Θ</span></div>
         <div id="shiftLowerArea" class="shift-lower-area" hidden>
           <label for="shiftLowerInput">Μικρά γράμματα (χωρίς ΣΙΦΤ):</label>
-          <div class="language-entry-row"><span id="englishClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="shiftLowerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε όσα μικρά θέλεις"><span id="languageEnglishSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες αγγλικό γράμμα" hidden>😊</span></div>
+          <div class="language-entry-row"><span id="englishClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="shiftLowerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε όσα μικρά θέλεις"><span id="languageEnglishSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες αγγλικό γράμμα" hidden>😊</span><span class="exercise2-letter-hint" aria-label="Μικρά γράμματα">π σ θ</span></div>
         </div>
         <div class="language-status" id="languageStatus" role="status" aria-live="polite">Πάτησε πρώτα ΑΛΤ + ΣΙΦΤ.</div>
       </div>
@@ -979,6 +996,14 @@ const sectionNav=[['sectionLampAlt','lampAlt'],['sectionLanguage','language'],['
 const basicStepEl=document.getElementById('basicStep');
 const basicTitle=document.getElementById('basicTitle');
 const basicDescription=document.getElementById('basicDescription');
+const basicKeyboardBoard=document.querySelector('#help .board');
+function placeExerciseTwoInstructions(){
+  if(section==='language'){
+    basicKeyboardBoard.after(basicDescription);
+  }else if(basicDescription.parentElement!==basicTitle.parentElement){
+    basicTitle.after(basicDescription);
+  }
+}
 const basicDone=document.getElementById('basicDone');
 const languageTrial=document.getElementById('languageTrial');
 const languageInput=document.getElementById('languageInput');
@@ -1107,6 +1132,8 @@ function setDemoFlag(lang=''){
 function renderBasic(){
   if(section==='letters')return;
   document.body.classList.add('basic');
+  document.body.classList.toggle('exercise-two',section==='language');
+  placeExerciseTwoInstructions();
   sectionNav.forEach(([id,name])=>document.getElementById(id).classList.toggle('chosen',section===name));
   document.getElementById('capsOffWarning').hidden=(section!=='language');
   refreshLanguageMixedSmile();
@@ -1282,6 +1309,7 @@ function switchSection(to){
   wrongLanguageHint=false;
   section=to;
   document.body.classList.toggle('basic',to!=='letters');
+  document.body.classList.toggle('exercise-two',to==='language');
   document.body.classList.toggle('exercise-five',to==='letters');
   document.body.classList.toggle('keyboard-backspace-mode',to==='backspace');
   sectionNav.forEach(([id,name])=>document.getElementById(id).classList.toggle('chosen',to===name));
