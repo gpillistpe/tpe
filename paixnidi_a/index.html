@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μαθαίνω τα ελληνικά γράμματα</title>
+<style>
+:root{font-family:Arial,'DejaVu Sans',sans-serif;color:#111;background:#f8fbff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;justify-content:center}
+main{width:min(1360px,100%);height:100dvh;display:flex;flex-direction:column;gap:6px;padding:8px 10px;overflow:hidden}
+header{display:flex;justify-content:center;align-items:center;min-height:0}
+header h1{font-size:clamp(16px,1.9vw,24px);margin:0}
+.nav{display:flex;justify-content:center;flex-shrink:0}
+.lessons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(1080px,98vw)}
+.lesson{cursor:pointer;border:2px solid #46738e;border-radius:11px;background:#c6e7ff;color:#123;font-size:clamp(12px,1.15vw,16px);font-weight:800;height:clamp(31px,4.2vh,40px);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson:nth-child(4n+1){background:#ffdf80}.lesson:nth-child(4n+3){background:#bcebbd}.lesson:nth-child(4n){background:#f9cde7}.lesson.active{outline:3px solid #1f2937;outline-offset:-3px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr) minmax(0,1fr);gap:10px;min-height:0;flex:1;align-items:stretch}
+.panel{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid #e0e8f1;border-radius:17px;padding:8px}
+.model{font-size:clamp(24px,4.5vh,54px);font-weight:800;line-height:1;white-space:nowrap;color:#000}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;width:min(204px,100%);height:min(34vh,246px);min-height:0}
+.cell{width:100%;height:100%;text-align:center;font:700 clamp(18px,3.6vh,34px) Arial,'DejaVu Sans',sans-serif;border:3px solid #333;border-radius:11px;outline-offset:2px;color:#000;background:#fff;padding:0}
+.cell:focus{outline:3px solid #1986db}.cell.good{border-color:#2a9454;background:#e7ffed}.cell.bad{border-color:#d13e50;background:#fff0f2}.cell.wait{border-color:#399957;background:#d1f6dc}
+.mid{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.feedback{display:flex;justify-content:center;align-items:center;gap:10px;height:68px}
+.face{font-size:clamp(34px,6vh,60px);min-width:56px;line-height:1}
+.reset,.next{border:2px solid #2a5470;background:#e1f3ff;border-radius:50%;font-size:clamp(26px,4vh,42px);height:56px;width:56px;cursor:pointer}.next{background:#b2f3a4}.next[hidden]{display:none}
+.keyhelp{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0}.tipicon{font-size:clamp(20px,3.2vh,34px);min-height:1em;font-weight:800;color:#205b9d}
+.board{width:min(390px,100%);border:4px solid #657081;border-radius:15px;background:linear-gradient(#f0f4f8,#dfe7ee);padding:8px 7px;box-shadow:0 5px #bac3cf;display:flex;flex-direction:column;gap:5px}
+.keyrow{display:flex;gap:4px;height:clamp(27px,3.9vh,36px)}
+.key,.fake{border:2px solid #727d89;border-bottom-width:5px;border-radius:7px;background:#fff;min-width:0;display:flex;justify-content:center;align-items:center;flex:1}
+.fake{background:#edf2f6}
+.key{font-weight:800;color:#111;line-height:1;padding:1px 0}
+.key.active{animation:blink 1.2s infinite;border-color:#16844c;box-shadow:0 0 0 2px #3db979}
+.key.active-delay{animation-delay:.08s}
+.key.on{background:#c9f6d7;border-color:#16844c;box-shadow:0 0 0 2px #3db979}
+@keyframes blink{0%,46%,100%{background:#fff;transform:translateY(0)}12%,35%{background:#66e895;transform:translateY(3px)}}
+.glyph{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.glyph .top{font-size:clamp(9px,1vw,12px)}.glyph .bottom{font-size:clamp(10px,1.15vw,14px)}
+.key.textual{font-size:clamp(9px,1vw,12px);line-height:1.05;display:flex;flex-direction:column;gap:1px}.key.textual .arrow{font-size:clamp(13px,1.25vw,17px)}
+.shift{flex:1.75;display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;padding:2px 3px!important;gap:2px}.shift-label{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:clamp(8px,.87vw,11px);line-height:1}.shift-arrow{width:clamp(16px,1.8vw,23px);height:100%;max-height:30px;flex:none;stroke:#222;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.alt{flex:1.3}.space{flex:4.8}
+.hand{font-size:clamp(24px,4.4vh,36px);line-height:1;opacity:0;animation:point 1.3s ease-in-out infinite}.keyhelp .hand{opacity:1}@keyframes point{0%,100%{transform:translateY(0)}25%{transform:translateY(5px)}}
+.progress{display:flex;gap:7px;align-items:center;justify-content:center}.dot{height:10px;width:10px;background:#c4d4e4;border-radius:50%}.dot.on{background:#23a664}
+@media(max-width:950px){.workspace{grid-template-columns:minmax(0,1fr) minmax(240px,.86fr) minmax(0,1fr)}.board{width:min(320px,100%)}}
+@media(max-width:750px){main{padding:5px}.lessons{gap:3px}.lesson{font-size:11px;height:31px}.workspace{grid-template-columns:minmax(0,1fr) minmax(170px,.8fr) minmax(0,1fr);gap:5px}.panel{padding:4px}.boxes{width:min(172px,100%);height:min(31vh,210px);gap:4px}.cell{border-width:2px;font-size:clamp(18px,3.4vw,28px)}.model{font-size:clamp(20px,4.2vh,36px)}.board{padding:4px;border-width:2px}.keyrow{gap:2px;height:28px}.key{border-bottom-width:4px}.glyph .top{font-size:8px}.glyph .bottom{font-size:9px}.key.textual{font-size:8px}.key.textual .arrow{font-size:12px}.feedback{gap:4px;height:56px}.face{min-width:40px}.reset,.next{height:46px;width:46px;font-size:28px}}
+@media(max-width:750px){.shift{padding:1px!important;gap:1px}.shift-label{font-size:7px;gap:1px}.shift-arrow{width:13px;stroke-width:3}}
+@media(max-height:700px){header h1{display:none}.boxes{height:min(30vh,200px)}.model{font-size:clamp(18px,4vh,32px)}.keyrow{height:28px}.lesson{height:30px}}
+.hand{animation:none}
+.key-instruction{font-size:clamp(11px,1.35vw,17px);font-weight:900;color:#16416b;text-align:center;line-height:1.2;min-height:2.4em;max-width:100%;padding:3px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.key-instruction .instruction-sub{font-size:.9em;color:#25644c}
+@media(max-height:700px){.key-instruction{font-size:11px;min-height:2em;gap:0}.hand{font-size:22px}}
+
+.board{position:relative;padding-top:29px}
+.caps-indicator{position:absolute;right:9px;top:5px;display:flex;align-items:center;gap:5px;font-size:9px;font-weight:900;color:#485466;white-space:nowrap}
+.caps-lamp{height:11px;width:11px;border:2px solid #68737d;border-radius:50%;background:#d7dde4}
+.caps-locked .caps-lamp{background:#f44336;box-shadow:0 0 0 2px #ffe0df,0 0 10px #f44336}
+.caps-key{flex:1.5;display:flex;flex-direction:column;font-size:clamp(8px,.95vw,11px);line-height:1.06;gap:2px}
+.caps-locked .key[data-key="caps"]{background:#ffbaba;border-color:#dc2626}
+.caps-locked .cell{background:#f0f0f0;cursor:not-allowed}
+.caps-locked .lesson,.caps-locked .reset,.caps-locked .next{opacity:.5;cursor:not-allowed}
+@media(max-width:750px){.board{padding-top:24px}.caps-indicator{font-size:7px;right:5px;top:4px}.caps-lamp{width:9px;height:9px}.caps-key{font-size:7px}}
+
+.sections{display:flex;gap:10px;justify-content:center;flex-shrink:0}
+.section-btn{border:2px solid #46738e;border-radius:12px;background:#dceefa;color:#14344f;font-size:clamp(13px,1.5vw,19px);font-weight:800;padding:6px 16px;cursor:pointer}
+.section-btn.chosen{background:#9fe4b3;outline:2px solid #2a9454;outline-offset:-3px}
+body.basic .nav,body.basic .panel,body.basic .progress,body.basic .feedback{display:none}
+body.basic .workspace{grid-template-columns:1fr}
+body.basic .mid{justify-content:center;gap:clamp(9px,2vh,22px)}
+body.basic .board{width:min(510px,92vw)}
+body.basic .keyrow{height:clamp(31px,5vh,49px)}
+.basic-guide{display:none;text-align:center;max-width:660px;background:white;border:2px solid #cbd8e4;border-radius:18px;padding:clamp(12px,2vh,23px);gap:8px;flex-direction:column;align-items:center}
+body.basic .basic-guide{display:flex}
+.basic-guide h2{margin:0;font-size:clamp(19px,2.5vw,29px)}
+.basic-guide p{margin:0;font-size:clamp(14px,1.8vw,19px);line-height:1.35}
+.basic-step{font-size:clamp(12px,1.5vw,17px);font-weight:bold;color:#40546c}
+.basic-done{display:none;padding:8px 15px;border:2px solid #2a9454;border-radius:12px;background:#c5f4d2;font-weight:800;cursor:pointer}
+body.basic .key-instruction{font-size:clamp(14px,2vw,21px)}
+@media(max-height:650px){.sections{gap:5px}.section-btn{padding:4px 10px}.basic-guide{padding:7px}.basic-guide h2{font-size:19px}body.basic .mid{gap:5px}}
+
+.language-trial{width:min(480px,100%);display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.language-trial label{font-weight:800;font-size:clamp(12px,1.5vw,16px)}
+#languageInput{width:100%;min-height:45px;border:3px solid #497c9a;border-radius:12px;padding:5px 12px;text-align:center;font:700 clamp(17px,2vw,24px) Arial,sans-serif}
+#languageInput:focus{outline:3px solid #2196d9}
+.language-status{font-weight:900;font-size:clamp(13px,1.6vw,19px);color:#17436b;min-height:1.4em}
+.language-status.good{color:#16753b}
+.language-status.wrong{color:#ae3341}
+@media(max-height:700px){.language-trial{gap:2px}#languageInput{min-height:35px;font-size:17px}.language-status{font-size:13px}}
+.sections{flex-wrap:wrap;gap:5px}.section-btn{font-size:clamp(10px,1.15vw,15px);padding:6px 9px}
+.backspace-key{flex:1.3;display:flex;flex-direction:column;gap:1px;font-size:clamp(6px,.65vw,9px);line-height:1}
+.backspace-key span:first-child{font-size:clamp(15px,1.7vw,21px)}
+@media(max-width:750px){.section-btn{font-size:9px;padding:4px 5px}.backspace-key{font-size:5px}}
+
+.flag-trial{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(420px,100%)}
+.flag-box{font-weight:900;letter-spacing:.06em;color:#185a97;font-size:clamp(52px,9vh,82px);line-height:1;min-height:1em}
+.flag-label{font-size:clamp(16px,1.9vw,22px);font-weight:900;color:#16416b;min-height:1.4em}
+.flag-note{font-size:clamp(12px,1.35vw,16px);color:#5a6d82;font-weight:700;text-align:center}
+.board{padding-top:34px}
+.caps-indicator{right:3px;top:3px;gap:4px}
+.top-backspace-row{height:clamp(24px,3.4vh,31px)}
+.top-backspace-row .fake{background:transparent;border-color:transparent;box-shadow:none}
+.top-backspace-row .backspace-key{flex:1.25}
+@media(max-width:750px){.board{padding-top:28px}.flag-box{font-weight:900;letter-spacing:.06em;color:#185a97;font-size:48px}.flag-label{font-size:15px}.flag-note{font-size:11px}.top-backspace-row{height:24px}}
+
+
+/* Θετική επιβράβευση: κάθε ολοκληρωμένο γράμμα δίνει ένα αστέρι, χωρίς ποινή για λάθη. */
+.reward{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;text-align:center}
+.reward-stars{color:#e3a900;font-size:clamp(20px,2.35vw,30px);letter-spacing:2px;line-height:1.1;white-space:nowrap;font-weight:900}
+.reward-count{font-size:clamp(11px,1.1vw,15px);color:#335673;font-weight:800}
+.reward-message{font-size:clamp(11px,1.15vw,15px);min-height:1.1em;font-weight:900;color:#218443}
+.reward.celebrate .reward-stars{animation:reward-pop .65s ease-in-out 2}
+@keyframes reward-pop{0%,100%{transform:scale(1)}40%{transform:scale(1.16)}}
+@media(max-height:700px){.reward{min-height:44px;gap:0}.reward-stars{font-size:19px}.reward-count,.reward-message{font-size:11px}}
+
+/* Τρία ξεκάθαρα λαμπάκια, με την ίδια ακριβώς σειρά σε όλη την εφαρμογή. */
+.board{padding-top:43px}
+.keyboard-lamps{position:absolute;top:5px;right:5px;left:5px;display:flex;justify-content:flex-end;align-items:center;gap:clamp(5px,1vw,12px);font-size:clamp(7px,.72vw,9px);font-weight:900;white-space:nowrap;color:#394b5e}
+.lamp-item{display:flex;gap:3px;align-items:center}.lamp-dot{display:block;width:10px;height:10px;flex-shrink:0;background:#b2bdc7;border:1.5px solid #6a7881;border-radius:50%;transition:background .12s,box-shadow .12s}
+.lamp-dot.lit,.big-lamp.lit{background:#5df180;box-shadow:0 0 9px #43d26c;border-color:#16844c}
+.lamp-training{display:none;gap:clamp(5px,1.5vw,14px);width:min(560px,100%);justify-content:center}
+body.basic .lamp-training{display:flex}
+.training-lamp{display:flex;flex:1;min-width:0;align-items:center;gap:6px;flex-direction:column;border:2px solid #c5d6e2;border-radius:13px;background:#f5fbff;padding:12px 6px;text-align:center}
+.training-lamp strong{font-size:clamp(11px,1.3vw,16px)}.training-lamp small{font-size:clamp(10px,1.1vw,13px)}
+.big-lamp{height:clamp(30px,5vh,48px);width:clamp(30px,5vh,48px);border-radius:50%;border:3px solid #768792;background:#b3bec8;transition:background .12s,box-shadow .12s}
+@media(max-width:750px){.board{padding-top:34px}.keyboard-lamps{font-size:6px;gap:3px}.lamp-dot{width:7px;height:7px}.training-lamp{padding:6px 3px;gap:3px}.training-lamp strong{font-size:10px}.training-lamp small{font-size:9px}}
+@media(max-height:650px){.training-lamp{padding:5px 3px}.big-lamp{width:25px;height:25px}.lamp-training{gap:4px}}
+
+/* Μία ξεχωριστή άσκηση κάθε φορά στην πρώτη ενότητα */
+body.basic .lamp-training{max-width:340px;align-items:center}
+body.basic .training-lamp{width:100%;flex:none;padding:12px}
+body.basic .training-lamp strong{font-size:clamp(16px,2vw,21px)}
+body.basic .training-lamp small{font-size:clamp(12px,1.5vw,16px)}
+
+.sections{gap:4px;flex-wrap:wrap}
+.section-btn{font-size:clamp(10px,1.0vw,13px);padding:5px 8px}
+body.basic .lamp-training{display:flex;justify-content:center}
+body.basic .training-lamp{max-width:320px}
+@media(max-width:900px){.section-btn{font-size:10px;padding:4px 6px}}
+@media(max-height:670px){.section-btn{font-size:9px;padding:3px 5px}.basic-guide{padding:6px}}
+
+/* Πλήρες πληκτρολόγιο από το ανεβασμένο αρχείο, με διατήρηση των φωτεινών υποδείξεων. */
+.keyhelp .board{width:100%;max-width:none;min-width:0;border:3px solid #aab2bb;border-radius:12px;background:#c9cfd6;box-shadow:0 4px #aab2bb;padding:24px 3px 5px;overflow:hidden}
+.keyhelp .keyboard-lamps{top:3px;right:6px;left:auto;gap:6px;color:#2b3440}
+.full-keyboard{--U:12px;--G:calc(var(--U)*.12);--c:calc(var(--U) + var(--G));width:max-content;margin:0 auto;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
+.full-row{display:flex;height:var(--c)}.full-row.fn{margin-bottom:calc(var(--c)*.5)}
+.full-cell{flex:none;width:calc(var(--c)*var(--w));height:calc(var(--c)*var(--h,1));padding:0 var(--G) var(--G) 0;position:relative;z-index:1}
+.full-cell.spacer{pointer-events:none}
+.full-cell .key{position:relative;width:100%;height:100%;border:0;padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ border-radius:calc(var(--U)*.16);background:#f7f8fa;color:#2b3440;font:700 calc(var(--U)*.38)/1 'Trebuchet MS','Segoe UI',system-ui,sans-serif;box-shadow:0 calc(var(--U)*.08) #b9c0c8;white-space:nowrap}
+.full-cell .key.s{font-size:calc(var(--U)*.26)}
+.full-cell .secondary-label{font-size:calc(var(--U)*.21);font-weight:600;color:#5d6876}
+.full-cell .secondary-label:empty{display:none}
+.full-cell .key.active{animation:blink 1.2s infinite;background:#f7f8fa;border:0;box-shadow:0 0 0 1px #16844c}
+.full-cell .key.active-delay{animation-delay:.08s}
+.full-cell .key.on{animation:none;background:#c9f6d7;box-shadow:0 0 0 2px #3db979}
+.full-cell .key[data-code='Escape']{color:#2f6fed}
+.full-cell .key:focus{outline:none}
+.full-cell .key:focus-visible{outline:2px solid #2f6fed}
+@media(max-width:750px){.keyhelp .board{padding-top:22px;padding-left:2px;padding-right:2px}}
+
+/* Μεγέθυνση πλήρους πληκτρολογίου: όλο το πλάτος, όχι στενή μεσαία στήλη. */
+.lesson{height:clamp(25px,3.7vh,30px)}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(130px,1fr) auto;column-gap:12px;row-gap:6px}
+.workspace>.panel#left{grid-column:1;grid-row:1}
+.workspace>.panel#right{grid-column:2;grid-row:1}
+.workspace>.mid{grid-column:1/-1;grid-row:2;gap:4px}
+.keyhelp{width:100%;gap:3px}
+.keyhelp .board{width:min(98%,800px);margin-inline:auto;padding:22px 7px 6px;overflow:hidden}
+.full-keyboard{margin-inline:auto}
+.feedback{height:clamp(38px,6vh,52px)}
+.reset,.next{width:clamp(35px,5.4vh,47px);height:clamp(35px,5.4vh,47px);font-size:28px}
+.face{font-size:clamp(29px,5vh,43px)}
+.tipicon{font-size:clamp(17px,2.8vh,25px)}
+.hand{font-size:22px}
+.key-instruction{min-height:1.6em;padding:0;font-size:clamp(11px,1.1vw,16px)}
+.boxes{height:min(12vh,100px);width:min(270px,96%)}
+.panel{padding:5px;gap:4px}
+.model{font-size:clamp(22px,3.8vh,40px)}
+body.basic .workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+body.basic .mid{grid-column:1;grid-row:1;gap:clamp(2px,.6vh,8px)}
+body.basic .keyhelp .board{width:min(98%,800px)}
+body.basic .basic-guide{padding:clamp(5px,1vh,12px)}
+body.basic .keyrow{height:auto}
+@media(max-height:700px){
+  main{gap:3px;padding-top:4px;padding-bottom:4px}
+  .boxes{height:min(12vh,100px)}
+  .model{font-size:clamp(20px,3vh,29px)}
+  .feedback{height:36px}
+  .keyhelp .board{padding-top:19px}
+  .hand{font-size:17px}
+  .key-instruction{font-size:11px;min-height:1.1em}
+}
+@media(max-width:750px){
+  .workspace{column-gap:5px}
+  .keyhelp .board{padding:19px 4px 5px}
+  .boxes{width:min(200px,98%)}
+}
+/* Οι ασκήσεις επιλέγονται αποκλειστικά από την επάνω γραμμή. */
+#basicDone,#next{display:none!important}
+
+/* Διπλάσιο μέγεθος πλήκτρων σε σχέση με την προηγούμενη έκδοση. */
+/* Το πλήρες πληκτρολόγιο προσαρμόζεται αυτόματα στον χώρο: καμία μπάρα κύλισης. */
+.keyhelp .board{width:100%;max-width:100%;min-width:0;overflow:hidden;padding:22px 5px 5px}
+body.basic .keyhelp .board{width:100%;max-width:100%;overflow:hidden}
+.full-keyboard{margin-left:auto;margin-right:auto;max-width:100%}
+.workspace,.workspace>.mid,.keyhelp{min-height:0;min-width:0}
+@media(max-width:750px){.keyhelp .board{overflow:hidden;padding:20px 3px 4px}}
+.full-cell .key[data-code="Space"] .secondary-label{font-size:calc(var(--U)*.17);white-space:nowrap}
+#shiftLowerArea{display:flex;flex-direction:column;gap:5px}
+#shiftLowerArea[hidden]{display:none!important}
+#shiftLowerInput{width:100%;min-height:45px;border:3px solid #497c9a;border-radius:12px;padding:5px 12px;text-align:center;font:700 clamp(17px,2vw,24px) Arial,sans-serif}
+#shiftLowerInput:focus{outline:3px solid #2196d9}
+@media(max-height:700px){#shiftLowerInput{min-height:35px;font-size:17px}}
+
+/* Ευδιάκριτο τρίτο λαμπάκι: Ελληνικά = πράσινο, Αγγλικά = σβηστό. */
+.keyboard-lamps .lamp-item:last-child{gap:5px}
+.keyboard-lamps #langLamp{width:clamp(13px,1.2vw,19px);height:clamp(13px,1.2vw,19px);border-width:2px}
+.keyboard-lamps #langLamp.lit{background:#3ee679;box-shadow:0 0 0 2px rgba(62,230,121,.25),0 0 12px #28b65a}
+#langLampText{font-weight:900}
+@media(max-width:750px){.keyboard-lamps #langLamp{width:12px;height:12px}}
+
+/* Μεγαλύτερα λαμπάκια: ονομασία από κάτω και όχι δίπλα. */
+.keyhelp .board{padding-top:58px}
+.keyhelp .keyboard-lamps{top:4px;right:10px;left:auto;align-items:flex-start;gap:clamp(8px,1.6vw,22px);font-size:clamp(9px,1vw,12px);line-height:1.12}
+.keyboard-lamps .lamp-item,.keyboard-lamps .lamp-item:last-child{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center}
+.keyboard-lamps .lamp-dot,.keyboard-lamps #langLamp{width:clamp(17px,2vw,25px);height:clamp(17px,2vw,25px);border:2px solid #667b87;border-radius:50%}
+.keyboard-lamps #langLamp.lit{background:#3ee679;box-shadow:0 0 0 2px rgba(62,230,121,.25),0 0 12px #28b65a}
+#langLampText{font-weight:900}
+/* Άσκηση 5: τετράγωνα και ευανάγνωστα πεδία, χωρίς στοιχεία κάτω από το πληκτρολόγιο. */
+body:not(.basic) .workspace{grid-template-rows:minmax(0, 35vh) minmax(0,1fr)}
+body:not(.basic) .panel{gap:clamp(3px,.7vh,8px);padding:5px}
+body:not(.basic) .boxes{--sq:clamp(33px,6.6vh,62px);display:grid;grid-template-columns:repeat(2,var(--sq));grid-template-rows:repeat(4,var(--sq));width:max-content;height:max-content;gap:clamp(3px,.6vh,7px)}
+body:not(.basic) .cell{aspect-ratio:1/1;width:100%;height:100%;min-width:0;min-height:0;font-size:clamp(18px,3.4vh,36px);border-radius:8px}
+body:not(.basic) .reward{display:none!important}
+body:not(.basic) .keyhelp .hand,body:not(.basic) .keyhelp .key-instruction,body:not(.basic) .progress{display:none!important}
+body:not(.basic) .keyhelp{gap:0}
+body:not(.basic) .mid{gap:0}
+@media(max-height:700px){
+  body:not(.basic) .workspace{grid-template-rows:minmax(0,37vh) minmax(0,1fr)}
+  body:not(.basic) .boxes{--sq:clamp(28px,6.1vh,48px)}
+  .keyhelp .board{padding-top:52px}
+  .keyboard-lamps .lamp-dot,.keyboard-lamps #langLamp{width:18px;height:18px}
+}
+@media(max-width:750px){.keyhelp .board{padding-top:50px}.keyhelp .keyboard-lamps{right:5px;gap:7px;font-size:9px}}
+
+/* Ίσες αποστάσεις και ακριβώς τρεις γραμμές επιγραφής κάτω από κάθε λαμπάκι. */
+.keyhelp .board{padding-top:clamp(67px,9vh,79px)}
+.keyhelp .keyboard-lamps{
+  position:absolute;top:4px;right:8px;left:auto;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  width:clamp(176px,19vw,222px);gap:0;
+  align-items:start;justify-items:stretch;
+  font-size:clamp(9px,.9vw,12px);line-height:1.05;
+}
+.keyhelp .keyboard-lamps .lamp-item{
+  width:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;gap:2px;text-align:center;white-space:nowrap;
+}
+.keyhelp .keyboard-lamps .lamp-dot{margin-bottom:2px}
+.keyhelp .keyboard-lamps .lamp-number,
+.keyhelp .keyboard-lamps .lamp-word{display:block;width:100%;text-align:center;font-weight:900}
+@media(max-width:750px){
+ .keyhelp .board{padding-top:65px}
+ .keyhelp .keyboard-lamps{right:4px;width:168px;font-size:9px}
+}
+
+/* Λαμπάκια στο ελεύθερο δεξί άκρο της γραμμής Esc/F1–F12:
+   χωρίς μεγάλο γκρι περιθώριο πάνω από το Esc. */
+.keyhelp .board,body.basic .keyhelp .board{
+  padding-top:6px;
+}
+.keyhelp .keyboard-lamps{
+  top:8px;
+  right:8px;
+  width:calc(var(--keyboard-unit, 33px) * 4.2);
+  max-width:calc(100% - 16px);
+  font-size:clamp(8px,calc(var(--keyboard-unit, 33px) * .28),12px);
+  z-index:2;
+  pointer-events:none;
+}
+.keyhelp .keyboard-lamps .lamp-item{gap:1px}
+.keyhelp .keyboard-lamps .lamp-dot{
+  width:clamp(15px,calc(var(--keyboard-unit, 33px) * .57),23px);
+  height:clamp(15px,calc(var(--keyboard-unit, 33px) * .57),23px);
+  margin-bottom:1px;
+}
+.keyhelp .keyboard-lamps #langLamp{
+  width:clamp(15px,calc(var(--keyboard-unit, 33px) * .57),23px);
+  height:clamp(15px,calc(var(--keyboard-unit, 33px) * .57),23px);
+}
+.full-cell .secondary-label{font-size:calc(var(--U)*.19);line-height:1.05;letter-spacing:-.025em}
+.full-cell .key[data-code="ControlLeft"] .secondary-label,
+.full-cell .key[data-code="ControlRight"] .secondary-label,
+.full-cell .key[data-code="PrintScreen"] .secondary-label,
+.full-cell .key[data-code="ScrollLock"] .secondary-label,
+.full-cell .key[data-code="Backspace"] .secondary-label,
+.full-cell .key[data-code="PageDown"] .secondary-label,
+.full-cell .key[data-code="PageUp"] .secondary-label,
+.full-cell .key[data-code="ArrowLeft"] .secondary-label,
+.full-cell .key[data-code="ArrowRight"] .secondary-label{font-size:calc(var(--U)*.145);letter-spacing:-.055em}
+@media(max-width:750px){
+  .keyhelp .board,body.basic .keyhelp .board{padding-top:5px}
+  .keyhelp .keyboard-lamps{top:6px;right:4px}
+}
+
+/* Ίδιο μέγεθος χαρακτήρων στην αγγλική και την ελληνική ονομασία κάθε πλήκτρου. */
+.full-cell .key, .full-cell .key.s{
+  font-size:calc(var(--U)*.265);
+  line-height:1.02;
+  gap:calc(var(--U)*.045);
+}
+.full-cell .key .primary-label,
+.full-cell .key .secondary-label{
+  font-size:1em;
+  font-weight:700;
+  line-height:1.02;
+  letter-spacing:-.035em;
+  max-width:100%;
+  text-align:center;
+}
+.full-cell .key .secondary-label{white-space:pre-line;color:#5d6876}
+/* Στενότερα πλήκτρα με μεγάλες ονομασίες: και οι δύο γλώσσες μικραίνουν εξίσου. */
+.full-cell .key[data-code="ControlLeft"],
+.full-cell .key[data-code="ControlRight"],
+.full-cell .key[data-code="ScrollLock"],
+.full-cell .key[data-code="Backspace"],
+.full-cell .key[data-code="PageUp"],
+.full-cell .key[data-code="PageDown"],
+.full-cell .key[data-code="PrintScreen"],
+.full-cell .key[data-code="ArrowLeft"],
+.full-cell .key[data-code="ArrowRight"]{font-size:calc(var(--U)*.205)}
+.full-cell .key[data-code="Space"]{font-size:calc(var(--U)*.17)}
+.full-cell .key[data-code="NumpadEnter"]{font-size:calc(var(--U)*.225)}
+
+/* 3D glossy keycaps inspired by user's reference. Original UI wording is unchanged. */
+.full-cell .key {
+  --surface-light:#b5e6ff;
+  --surface-mid:#67b5ef;
+  --surface-dark:#1f669e;
+  --side:#153f71;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(11,56,106,.85);
+  border-radius:calc(var(--U)*.15);
+  background:
+    linear-gradient(132deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.23) 16%,transparent 30%),
+    linear-gradient(180deg,var(--surface-light) 0%,var(--surface-mid) 47%,var(--surface-dark) 100%);
+  color:#0e2334;
+  box-shadow:
+    inset calc(var(--U)*.055) calc(var(--U)*.055) calc(var(--U)*.045) rgba(255,255,255,.92),
+    inset calc(var(--U)*-.060) calc(var(--U)*-.08) calc(var(--U)*.045) rgba(2,32,65,.78),
+    inset 0 calc(var(--U)*.16) calc(var(--U)*.19) rgba(255,255,255,.17),
+    0 calc(var(--U)*.12) 0 var(--side),
+    0 calc(var(--U)*.17) calc(var(--U)*.24) rgba(18,38,70,.38);
+  transform:translateY(0);
+  transition:filter .12s ease,transform .12s ease;
+}
+.full-cell .key::before{
+  content:"";position:absolute;inset:3% 5% 46% 5%;z-index:0;
+  pointer-events:none;border-radius:calc(var(--U)*.11);
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.32) 60%,transparent);
+}
+.full-cell .key::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:8%;height:12%;z-index:0;
+  pointer-events:none;border-radius:50%;background:rgba(14,76,142,.30);
+  filter:blur(calc(var(--U)*.055));
+}
+.full-cell .key .primary-label,.full-cell .key .secondary-label{
+  position:relative;z-index:1;color:#0b2436;text-shadow:0 1px rgba(255,255,255,.55);
+  padding-inline:1px;
+}
+.full-cell .key .secondary-label{color:#18354b}
+.full-cell .key.label-long:not(.s){font-size:calc(var(--U)*.225)}
+.full-cell .key.label-very-long:not(.s){font-size:calc(var(--U)*.17)}
+.full-cell .key.s.label-long{font-size:calc(var(--U)*.21)}
+.full-cell .key.s.label-very-long{font-size:calc(var(--U)*.165)}
+.full-cell .key[data-code="Space"]{font-size:calc(var(--U)*.17)}
+.full-cell .key[data-code="Space"] .secondary-label{font-size:1em;white-space:nowrap}
+.full-cell .key.symbol-number{
+  gap:0;
+  padding-top:calc(var(--U)*.08);
+}
+.full-cell .key.symbol-number .digit-symbol{
+  position:absolute;top:3%;left:12%;z-index:2;
+  font-size:calc(var(--U)*.22);font-weight:900;
+  line-height:1;color:#09263b;
+  text-shadow:0 1px rgba(255,255,255,.8);
+}
+.full-cell .key.symbol-number .primary-label{
+  font-size:.98em;line-height:1;
+  transform:translateY(calc(var(--U)*.01));
+}
+.full-cell .key.symbol-number .secondary-label{font-size:.63em;line-height:1}
+/* Exact original color semantics: orange, pink, green, yellow, red, cyan. */
+.full-cell .key[data-code="CapsLock"]{--surface-light:#ffdda2;--surface-mid:#ffa839;--surface-dark:#d37312;--side:#a45009}
+.full-cell .key[data-code="AltLeft"],.full-cell .key[data-code="ShiftLeft"],.full-cell .key[data-code="ShiftRight"]{
+ --surface-light:#ffe4f1;--surface-mid:#f6accd;--surface-dark:#ca6e9d;--side:#97436b;
+}
+.full-cell .key[data-code="Space"]{--surface-light:#c8ffcb;--surface-mid:#56de7a;--surface-dark:#169846;--side:#07642a}
+.full-cell .key[data-code="Semicolon"]{--surface-light:#fffbc0;--surface-mid:#ffe44e;--surface-dark:#caa921;--side:#93700c}
+.full-cell .key[data-code="Backspace"],.full-cell .key[data-code="Delete"]{
+ --surface-light:#ffc3c5;--surface-mid:#fb777a;--surface-dark:#c92838;--side:#8a1525;
+}
+.full-cell .key[data-code="AltRight"],.full-cell .key[data-code="IntlBackslash"]{
+ --surface-light:#e1ffff;--surface-mid:#8edaf2;--surface-dark:#3097bd;--side:#176481;
+}
+/* Blinking always green, irrespective of the permanent key color. */
+.full-cell .key.active{
+ animation:glossy-learning-green 1.2s ease-in-out infinite;
+ box-shadow:inset 1px 1px 2px rgba(255,255,255,.9),inset -1px -2px 2px #16753c,
+  0 calc(var(--U)*.12) 0 #17683c,0 0 calc(var(--U)*.35) rgba(53,227,108,.64);
+}
+.full-cell .key.active-delay{animation-delay:.08s}
+.full-cell .key.on{
+ animation:none;
+ --surface-light:#d9ffe1;--surface-mid:#78e99a;--surface-dark:#20a851;--side:#16743b;
+ background:linear-gradient(132deg,rgba(255,255,255,.94),rgba(255,255,255,.2) 27%,transparent 34%),
+  linear-gradient(180deg,var(--surface-light),var(--surface-mid) 47%,var(--surface-dark));
+ box-shadow:inset 1px 1px 2px #f4fff6,inset -1px -2px 2px #16854b,
+  0 calc(var(--U)*.12) 0 #16673a,0 0 calc(var(--U)*.33) rgba(53,227,108,.48);
+}
+@keyframes glossy-learning-green{
+  0%,46%,100%{background:linear-gradient(145deg,rgba(255,255,255,.92),transparent 27%),linear-gradient(180deg,#e4ffeb,#88edaa 50%,#2bbd60);transform:translateY(0)}
+  12%,35%{background:linear-gradient(145deg,rgba(255,255,255,.97),transparent 28%),linear-gradient(180deg,#dcffe7,#4ee784 52%,#10964a);transform:translateY(calc(var(--U)*.045))}
+}
+/* Reflective glass LED inset into a chrome rim; lit is green as before. */
+.keyhelp .keyboard-lamps .lamp-dot,
+.keyhelp .keyboard-lamps #langLamp{
+ border:2px solid #84919b;
+ background:radial-gradient(circle at 36% 23%,#d6dee5 0%,#7c8f9a 20%,#41515d 53%,#17242e 100%);
+ box-shadow:inset 0 2px 3px rgba(0,0,0,.65),inset 0 -1px 1px rgba(255,255,255,.4),
+  0 1px 0 #fff,0 0 0 1px #3b4a52;
+ transition:background .12s ease,box-shadow .12s ease;
+}
+.keyhelp .keyboard-lamps .lamp-dot.lit,
+.keyhelp .keyboard-lamps #langLamp.lit{
+ border-color:#7b9484;
+ background:radial-gradient(circle at 33% 23%,#fff 0%,#d7ffdf 12%,#8cfca7 32%,#37da69 56%,#0b7238 100%);
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 3px rgba(12,92,43,.65),
+  0 1px 0 white,0 0 0 1px #3e6050,0 0 10px #41e76c,0 0 17px rgba(46,216,89,.5);
+}
+/* Compact metallic keyboard plate, no unnecessary gray strip above Esc. */
+.keyhelp .board,body.basic .keyhelp .board{
+ background:linear-gradient(180deg,#e4e7eb,#ccd3db 62%,#dce1e6);
+ border:2px solid #a8b4bf;
+ box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(33,47,66,.17);
+}
+.keyboard-credit{
+ position:fixed;right:10px;bottom:4px;font:600 11px/1.2 Arial,sans-serif;
+ color:#344257;letter-spacing:.01em;z-index:3;pointer-events:none;
+ text-shadow:0 1px #fff;
+}
+@media(max-width:750px){.keyboard-credit{font-size:9px;right:5px;bottom:2px}}
+
+
+/* Λεπτομερείς διορθώσεις πλήκτρων — καμία αλλαγή στον έλεγχο λαμπακιών. */
+.full-cell .key.symbol-number{padding-top:calc(var(--U)*.11)}
+.full-cell .key.symbol-number .digit-symbol{
+  top:3%;left:10%;font-size:calc(var(--U)*.37);font-weight:900;
+  color:#061c2d;line-height:1;
+}
+.full-cell .key.symbol-number .primary-label{
+  font-size:calc(var(--U)*.45);font-weight:900;
+  transform:translateY(calc(var(--U)*.105));
+}
+.full-cell .key.symbol-number .secondary-label{display:none}
+/* Ομοιογενείς γραμματοσειρές όπου το κείμενο πρέπει να χωρέσει. */
+.full-cell .key[data-code="ControlLeft"],
+.full-cell .key[data-code="ControlRight"]{font-size:calc(var(--U)*.255)}
+.full-cell .key[data-code="Slash"],
+.full-cell .key[data-code="NumpadDivide"]{font-size:calc(var(--U)*.175)}
+.full-cell .key[data-code="Slash"] .secondary-label,
+.full-cell .key[data-code="NumpadDivide"] .secondary-label{letter-spacing:-.09em}
+.full-cell .key[data-code="Quote"]{font-size:calc(var(--U)*.165)}
+.full-cell .key[data-code="Space"],
+.full-cell .key[data-code="Space"] .secondary-label{font-size:calc(var(--U)*.235)}
+.full-cell .key[data-code="PageUp"],
+.full-cell .key[data-code="PageDown"],
+.full-cell .key[data-code="ScrollLock"]{font-size:calc(var(--U)*.19)}
+.full-cell .key[data-code="Backspace"]{font-size:calc(var(--U)*.29);flex-direction:row;gap:calc(var(--U)*.045)}
+.full-cell .key[data-code="Backspace"] .secondary-label{letter-spacing:-.05em;font-size:.92em}
+.full-cell .key[data-code="Backspace"] .primary-label{display:none}
+.full-cell .key[data-code="ShiftLeft"],
+.full-cell .key[data-code="ShiftRight"]{flex-direction:row;gap:calc(var(--U)*.055)}
+.full-cell .key[data-code="ShiftLeft"] .primary-label,
+.full-cell .key[data-code="ShiftRight"] .primary-label{display:none}
+.full-cell .key[data-code="ShiftLeft"] .secondary-label,
+.full-cell .key[data-code="ShiftRight"] .secondary-label{font-size:calc(var(--U)*.24)}
+.full-cell .key[data-code="Enter"]{flex-direction:row;gap:calc(var(--U)*.05)}
+.full-cell .key[data-code="Enter"] .secondary-label{font-size:calc(var(--U)*.25)}
+.full-cell .key[data-code="Enter"] .primary-label{display:none}
+.full-cell .key[data-code="NumpadEnter"]{flex-direction:column;gap:calc(var(--U)*.04)}
+.full-cell .key[data-code="NumpadEnter"] .secondary-label{font-size:calc(var(--U)*.21)}
+.full-cell .key-art{position:relative;z-index:2;display:inline-flex;flex:none;align-items:center;justify-content:center;line-height:1;color:#12283a;pointer-events:none;text-shadow:0 1px rgba(255,255,255,.7)}
+.full-cell .key .backspace-art{font-size:calc(var(--U)*.55);font-weight:900;transform:translateY(-1px)}
+.full-cell .key .shift-art{font-family:Arial,sans-serif;font-size:calc(var(--U)*.51);font-weight:900;-webkit-text-stroke:calc(var(--U)*.026) currentColor;paint-order:stroke fill}
+.full-cell .key .enter-art{font-family:Arial,sans-serif;font-size:calc(var(--U)*.43);font-weight:900;-webkit-text-stroke:calc(var(--U)*.025) currentColor;paint-order:stroke fill}
+/* Μόνο ΑΛΤ (αριστερό) και ΣΙΦΤ: ροζ κατά την αναλαμπή και στη σταθερή επισήμανση. */
+.full-cell .key[data-code="AltLeft"].active,
+.full-cell .key[data-code="ShiftLeft"].active,
+.full-cell .key[data-code="ShiftRight"].active{
+  animation:learning-pink-blink 1.2s ease-in-out infinite;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.95),inset -1px -2px 2px #a64476,
+   0 calc(var(--U)*.12) 0 #8f426b,0 0 calc(var(--U)*.36) rgba(241,89,168,.64);
+}
+.full-cell .key[data-code="AltLeft"].on,
+.full-cell .key[data-code="ShiftLeft"].on,
+.full-cell .key[data-code="ShiftRight"].on{
+  animation:none;
+  --surface-light:#ffe4f1;--surface-mid:#f6accd;--surface-dark:#ca6e9d;--side:#97436b;
+  background:linear-gradient(132deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.23) 16%,transparent 30%),
+   linear-gradient(180deg,#ffe4f1 0%,#f6accd 47%,#ca6e9d 100%);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.95),inset -1px -2px 2px #a64476,
+   0 calc(var(--U)*.12) 0 #8f426b,0 0 calc(var(--U)*.36) rgba(241,89,168,.49);
+}
+@keyframes learning-pink-blink{
+  0%,46%,100%{background:linear-gradient(145deg,rgba(255,255,255,.93),transparent 27%),linear-gradient(180deg,#ffe4f1,#f3b9d9 50%,#cd739e);transform:translateY(0)}
+  12%,35%{background:linear-gradient(145deg,rgba(255,255,255,.98),transparent 28%),linear-gradient(180deg,#fff0f8,#ff97cc 52%,#d84f99);transform:translateY(calc(var(--U)*.045))}
+}
+
+
+/* Σε όλες τις ασκήσεις: κανένα στοιχείο ανατροφοδότησης κάτω από το πληκτρολόγιο.
+   Διατηρούνται στο DOM για να λειτουργούν τα υπάρχοντα scripts χωρίς μεταβολή. */
+.keyhelp > .hand,
+.keyhelp > .key-instruction,
+.mid > .progress {
+  display:none !important;
+}
+
+/* Ασκήσεις 6 και 7: το ΚΑΠΣ ΛΟΚ δείχνει την πραγματική του κατάσταση.
+   Ενεργό: σταθερό πορτοκαλί φως. Ανενεργό: σβηστή λυχνία. */
+.keyhelp .keyboard-lamps #capsLamp.caps-training,
+#bigCapsLamp.caps-training{
+  animation:none !important;
+  border-color:#816044;
+}
+.keyhelp .keyboard-lamps #capsLamp.caps-training.lit,
+#bigCapsLamp.caps-training.lit{
+  background:radial-gradient(circle at 33% 22%,#fffef5 0%,#ffe9a1 23%,#ffab24 57%,#a65004 100%) !important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -2px 3px rgba(114,58,5,.55),0 1px 0 #fff,0 0 2px #f3b34c,0 0 12px #ff9f22,0 0 19px rgba(255,161,21,.5) !important;
+}
+.keyhelp .keyboard-lamps #capsLamp.caps-training:not(.lit),
+#bigCapsLamp.caps-training:not(.lit){
+  background:radial-gradient(circle at 36% 23%,#d6dee5 0%,#7c8f9a 20%,#41515d 53%,#17242e 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.65),inset 0 -1px 1px rgba(255,255,255,.4),0 1px 0 #fff,0 0 0 1px #3b4a52 !important;
+}
+/* Άσκηση 8: ΝΑΜ ΛΟΚ σταθερό πράσινο όταν ενεργό, σβηστό όταν ανενεργό.
+   Ισχύουν τα αρχικά .lit styles — καμία animation class. */
+/* Στοίχιση συμβόλων / αριθμών και προσαρμογή επιγραφών, χωρίς αλλαγές σε JS ή LED. */
+.full-cell .key.symbol-number{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:0;gap:0;
+}
+.full-cell .key.symbol-number .digit-symbol{
+  position:relative;left:auto;top:auto;
+  display:block;order:0;width:100%;text-align:center;
+  font-size:calc(var(--U)*.39);font-weight:900;line-height:.94;
+  margin:0;transform:none;
+}
+.full-cell .key.symbol-number .primary-label{
+  position:relative;display:block;order:1;width:100%;
+  font-size:calc(var(--U)*.43);font-weight:900;line-height:1.02;
+  text-align:center;transform:none;margin:0;
+}
+.full-cell .key[data-code="Backspace"]{
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--U)*.015);font-size:calc(var(--U)*.305);
+}
+.full-cell .key[data-code="Backspace"] .secondary-label{
+  order:0;font-size:1em;letter-spacing:-.06em;line-height:1.02;
+  white-space:nowrap;
+}
+.full-cell .key[data-code="Backspace"] .backspace-art{
+  order:1;font-size:calc(var(--U)*.49);line-height:.83;transform:none;
+}
+.full-cell .key[data-code="Quote"]{font-size:calc(var(--U)*.145)}
+.full-cell .key[data-code="ControlLeft"],
+.full-cell .key[data-code="ControlRight"]{font-size:calc(var(--U)*.276)}
+.full-cell .key[data-code="ControlLeft"] .secondary-label,
+.full-cell .key[data-code="ControlRight"] .secondary-label{letter-spacing:-.075em}
+
+
+/* Ο διακόπτης ήχου βρίσκεται στην επικεφαλίδα, ποτέ κάτω από το πληκτρολόγιο. */
+.voice-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:3px 9px;border-radius:16px;background:#fff;color:#243346;
+  border:1px solid #adbdca;font:700 clamp(10px,1.1vw,14px) system-ui,sans-serif;
+  cursor:pointer}
+.voice-toggle input{accent-color:#27864d;width:15px;height:15px;cursor:pointer}
+header{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+/* Μόνο στην άσκηση 4, το ΜΠΑΚΣΠΕΪΣ αναβοσβήνει κόκκινο. */
+body.keyboard-backspace-mode .full-cell .key[data-code="Backspace"].active{
+  animation:backspace-red-blink 1.2s ease-in-out infinite;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.95),inset -1px -2px 2px #ae2b2b,
+    0 calc(var(--U)*.12) 0 #8f2929,0 0 calc(var(--U)*.38) rgba(255,69,69,.65);
+}
+@keyframes backspace-red-blink{
+  0%,46%,100%{background:linear-gradient(140deg,rgba(255,255,255,.92),transparent 28%),linear-gradient(180deg,#ffd9d9,#f58a8a 50%,#c83636);transform:translateY(0)}
+  12%,35%{background:linear-gradient(140deg,rgba(255,255,255,.96),transparent 28%),linear-gradient(180deg,#ffbaba,#fa4e4e 55%,#b51020);transform:translateY(calc(var(--U)*.045))}
+}
+
+/* Άσκηση 5: οκτώ πεδία στην ίδια οριζόντια γραμμή για κάθε μαθητή.
+   Μικρότερο επάνω τμήμα, ώστε να μεγαλώσει το πραγματικό πληκτρολόγιο. */
+body:not(.basic) .workspace {
+  grid-template-rows: minmax(88px, 14.5vh) minmax(0, 1fr);
+  row-gap: clamp(3px, .65vh, 7px);
+}
+body:not(.basic) .panel {
+  justify-content:center;
+  gap:clamp(4px, .6vh, 7px);
+  padding:clamp(3px,.5vh,6px);
+}
+body:not(.basic) .model {
+  font-size:clamp(22px, 3.8vh, 36px);
+  line-height:1;
+}
+body:not(.basic) .boxes {
+  display:grid;
+  grid-template-columns:repeat(8, minmax(0,1fr));
+  grid-template-rows: minmax(0,1fr);
+  gap:clamp(2px,.36vw,6px);
+  --cell-side:clamp(25px,4.8vh,46px);
+  width:min(100%, calc(8 * var(--cell-side) + 7 * clamp(2px,.36vw,6px)));
+  height:var(--cell-side);
+  min-height:0;
+}
+body:not(.basic) .cell {
+  aspect-ratio:auto;
+  width:100%;height:100%;min-width:0;min-height:0;
+  border-radius:7px;
+  border-width:clamp(1px,.25vw,3px);
+  font-size:clamp(13px,2.65vh,26px);
+}
+body:not(.basic) .feedback {
+  height:clamp(28px, 5vh, 40px);
+}
+body:not(.basic) .face {font-size:clamp(21px, 4vh, 34px)}
+body:not(.basic) .reset {height:clamp(27px,4.5vh,38px);width:clamp(27px,4.5vh,38px);font-size:clamp(18px,3vh,28px)}
+/* Επιτρέπει μεγαλύτερο μέγεθος πληκτρολογίου χωρίς να πειράζει τις βασικές ασκήσεις. */
+body:not(.basic) .keyhelp .board {padding-top:6px;}
+@media(max-height:700px) {
+  body:not(.basic) .workspace {grid-template-rows:minmax(78px,15vh) minmax(0,1fr)}
+  body:not(.basic) .boxes {--cell-side:clamp(23px,4.8vh,39px)}
+}
+
+/* Ίδια χρυσά τρισδιάστατα βέλη σε όλες τις υποδείξεις.
+   Αλλάζει μόνο ο προσανατολισμός (δεξιά/αριστερά/πάνω), όχι το σχήμα.
+   Το εξωτερικό στοιχείο αναβοσβήνει· το εσωτερικό περιστρέφεται στον άξονά του. */
+.keyhelp .board .key-3d-pointer{
+  position:absolute; z-index:12; pointer-events:none; user-select:none;
+  width:var(--arrow-size,28px); height:var(--arrow-size,28px);
+  display:flex; align-items:center; justify-content:center;
+  transform-style:preserve-3d;
+  animation:keyboard-pointer-blink 1.15s ease-in-out infinite;
+}
+.keyhelp .board .key-3d-pointer .pointer-arrow-glyph{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:100%;height:100%;
+  color:#ffc527;
+  font:900 calc(var(--arrow-size,28px)*1.12)/1 Arial,sans-serif;
+  -webkit-text-stroke:.7px #81440b;
+  text-shadow:1px 1px 0 #ffe99d,2px 2px 0 #a85b13,3px 3px 0 #70430e,
+    4px 5px 5px rgba(0,0,0,.52),0 0 7px rgba(255,215,68,.65);
+  transform-style:preserve-3d;
+  --arrow-angle:0deg;
+  animation:keyboard-pointer-3d-turn 1.55s ease-in-out infinite;
+  will-change:transform;
+}
+.keyhelp .board .key-3d-pointer[data-side="right"] .pointer-arrow-glyph{--arrow-angle:180deg}
+.keyhelp .board .key-3d-pointer[data-side="bottom"] .pointer-arrow-glyph{--arrow-angle:-90deg}
+@keyframes keyboard-pointer-blink{
+  0%,42%,100%{opacity:1;filter:brightness(1.12)}
+  55%,82%{opacity:.13;filter:brightness(.7)}
+}
+@keyframes keyboard-pointer-3d-turn{
+  0%,100%{transform:rotate(var(--arrow-angle)) perspective(110px) rotateY(-30deg) scale(1)}
+  50%{transform:rotate(var(--arrow-angle)) perspective(110px) rotateY(30deg) scale(1.10)}
+}
+@media (prefers-reduced-motion:reduce){
+  .keyhelp .board .key-3d-pointer,
+  .keyhelp .board .key-3d-pointer .pointer-arrow-glyph{animation:none}
+  .keyhelp .board .key-3d-pointer .pointer-arrow-glyph{transform:rotate(var(--arrow-angle))}
+}
+
+/* Άσκηση 5: ποτέ βέλος στο Caps Lock, ακόμη και αν είναι αναμμένο/ενεργό. */
+body.exercise-five .keyhelp .board .key-3d-pointer[data-target-code="CapsLock"]{
+  display:none !important;
+}
+
+/* Άσκηση 2: επιβράβευση όταν συνυπάρχουν ελληνικά και αγγλικά γράμματα. */
+.language-entry-row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0}
+.language-entry-row #languageInput,.language-entry-row #shiftLowerInput{flex:1;min-width:0;width:100%}
+.language-mixed-smile{display:flex;align-items:center;justify-content:center;flex:0 0 clamp(35px,4.2vw,52px);font-size:clamp(28px,3.8vw,46px);line-height:1;animation:happy-appear .3s ease-out both}
+.language-mixed-smile[hidden]{display:none!important}
+@keyframes happy-appear{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Άσκηση 2: δύο χωριστά πεδία σε κάθετη διάταξη, χωρίς απώλεια χώρου. */
+body.basic .language-entry-row{width:100%}
+body.basic #shiftLowerArea{width:100%}
+
+/* Άσκηση 2: μικρό ποντίκι με αναβοσβήνον αριστερό κουμπί και βέλος προς το πεδίο. */
+.field-click-guide{
+  display:none; flex:0 0 52px; width:52px; height:40px;
+  align-items:center; justify-content:flex-end; gap:3px;
+  pointer-events:none; user-select:none;
+}
+body.basic .field-click-guide:not([hidden]){display:inline-flex}
+.field-click-guide[hidden]{display:none!important}
+.field-click-guide .mini-mouse{
+  width:24px; height:35px; position:relative; flex:none;
+  background:linear-gradient(130deg,#fff 5%,#dce5ed 48%,#94a9bb 100%);
+  border:2px solid #53677b; border-radius:12px 12px 10px 10px;
+  box-shadow:inset 2px 2px 2px rgba(255,255,255,.92),2px 3px 4px rgba(33,50,68,.25);
+  overflow:hidden;
+}
+.field-click-guide .mini-mouse-left,
+.field-click-guide .mini-mouse-right{
+  position:absolute; top:0; width:50%; height:43%; border-bottom:1px solid #66798a;
+}
+.field-click-guide .mini-mouse-left{
+  left:0; border-right:1px solid #53677b; border-radius:9px 0 2px 0;
+  background:#ff8c44; animation:mouse-left-click-blink .85s ease-in-out infinite;
+}
+.field-click-guide .mini-mouse-right{right:0;border-radius:0 9px 0 0;background:rgba(255,255,255,.45)}
+.field-click-guide .mini-mouse-wheel{
+  position:absolute; left:calc(50% - 2px); top:6px; width:4px; height:9px;
+  background:#485b6d; border-radius:5px; z-index:2;
+}
+.field-click-guide .click-guide-arrow{
+  color:#e19b13; font:900 24px/1 'Trebuchet MS',Arial,sans-serif;
+  -webkit-text-stroke:.45px #a26108;
+  text-shadow:1px 2px 0 #fff0a7,2px 3px 3px #8f5e1b;
+  animation:click-guide-point .85s ease-in-out infinite;
+}
+@keyframes mouse-left-click-blink{
+  0%,100%{background:#ffb36b;box-shadow:none}
+  50%{background:#ff401b;box-shadow:inset 0 0 6px #fff3a6,0 0 7px #ff5b24}
+}
+@keyframes click-guide-point{
+  0%,100%{transform:translateX(-2px);opacity:.65}
+  50%{transform:translateX(2px);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .field-click-guide .mini-mouse-left,.field-click-guide .click-guide-arrow{animation:none}
+}
+@media(max-width:650px){
+  .field-click-guide{flex-basis:42px;width:42px;gap:1px}
+  .field-click-guide .mini-mouse{width:20px;height:29px}
+  .field-click-guide .click-guide-arrow{font-size:20px}
+}
+
+/* Μόνιμη ευδιάκριτη προειδοποίηση αποκλειστικά στην Άσκηση 2. */
+.basic-guide #capsOffWarning{color:#d30000;font-weight:1000;font-size:clamp(15px,2.1vw,22px);line-height:1.16;text-align:center;text-shadow:0 1px 0 #fff;letter-spacing:.015em}
+.basic-guide #capsOffWarning[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Γράμματα</h1><label class="voice-toggle" title="Ελληνική εκφώνηση του πλήκτρου που πατάς"><input id="keyVoiceEnabled" type="checkbox" checked> 🔊 Ήχος πλήκτρων</label></header>
+<div class="sections" role="group" aria-label="Ασκήσεις">
+<button type="button" class="section-btn chosen" id="sectionLampAlt">1. Λαμπάκι ΑΛΤ + ΣΙΦΤ</button>
+<button type="button" class="section-btn" id="sectionLanguage">2. ΑΒΓ / ABC</button>
+<button type="button" class="section-btn" id="sectionShiftPractice">3. Μαθαίνω το ΣΙΦΤ</button>
+<button type="button" class="section-btn" id="sectionBackspace">4. Μπακσπέϊς</button>
+<button type="button" class="section-btn" id="sectionLetters">5. Α Β</button>
+<button type="button" class="section-btn" id="sectionLampCaps">6. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionCapsPractice">7. Κεφαλαία / μικρά</button>
+<button type="button" class="section-btn" id="sectionLampNum">8. Λαμπάκι ΝΑΜ ΛΟΚ</button>
+</div>
+<nav class="nav" aria-label="Επιλογή γράμματος"><div class="lessons" id="lessons"></div></nav>
+<section class="workspace">
+  <div class="panel" id="left">
+    <div class="model" id="upper">Α α</div>
+    <div class="boxes" id="leftBoxes"></div>
+  </div>
+  <div class="mid">
+    <div class="basic-guide" id="basicGuide">
+      <div class="basic-step" id="basicStep">Βήμα 1 από 3</div>
+      <h2 id="basicTitle">Αλλαγή γλώσσας</h2>
+      <p id="basicDescription">Πάτησε μαζί ΑΛΤ + ΣΙΦΤ για να αλλάξεις τη γλώσσα πληκτρολόγησης.</p>
+      <p class="caps-off-warning" id="capsOffWarning" hidden>ΠΡΟΣΟΧΗ! ΤΟ ΛΑΜΠΑΚΙ ΚΑΠΣ ΛΟΚ ΠΡΕΠΕΙ ΝΑ ΕΙΝΑΙ ΣΒΗΣΤΟ!</p>
+      <div class="lamp-training" id="lampTraining">
+        <div class="training-lamp" data-lamp-step="0"><span id="bigLangLamp" class="big-lamp"></span><strong>1. ΑΛΤ + ΣΙΦΤ</strong><small>Αλλαγή γλώσσας</small></div>
+        <div class="training-lamp" data-lamp-step="1"><span id="bigCapsLamp" class="big-lamp"></span><strong>2. ΚΑΠΣ ΛΟΚ</strong><small>Κεφαλαία</small></div>
+        <div class="training-lamp" data-lamp-step="2"><span id="bigNumLamp" class="big-lamp"></span><strong>3. ΝΑΜ ΛΟΚ</strong><small>Αριθμητικό πληκτρολόγιο</small></div>
+      </div>
+      <div class="flag-trial" id="flagTrial">
+        <div class="flag-box" id="flagBox">⌨️</div>
+        <div class="flag-label" id="flagLabel">Πάτησε ΑΛΤ + ΣΙΦΤ ή ΚΑΠΣ ΛΟΚ.</div>
+        <div class="flag-note" id="flagNote">ΑΛΤ + ΣΙΦΤ → ΑΒΓ (ΕΛΛΗΝΙΚΑ) · ΚΑΠΣ ΛΟΚ → ABC (ΑΓΓΛΙΚΑ)</div>
+      </div>
+      <div class="language-trial" id="languageTrial">
+        <label for="languageInput">Δοκίμασε να γράψεις γράμματα εδώ:</label>
+        <div class="language-entry-row"><span id="greekClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="languageInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Πληκτρολόγησε εδώ..." aria-describedby="languageStatus"><span id="languageMixedSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες ελληνικά και αγγλικά γράμματα" hidden>😊</span></div>
+        <div id="shiftLowerArea" class="shift-lower-area" hidden>
+          <label for="shiftLowerInput">Μικρά γράμματα (χωρίς ΣΙΦΤ):</label>
+          <div class="language-entry-row"><span id="englishClickGuide" class="field-click-guide" aria-hidden="true"><span class="mini-mouse"><span class="mini-mouse-left"></span><span class="mini-mouse-right"></span><span class="mini-mouse-wheel"></span></span><span class="click-guide-arrow">➜</span></span><input id="shiftLowerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Γράψε όσα μικρά θέλεις"><span id="languageEnglishSmile" class="language-mixed-smile" role="img" aria-label="Μπράβο! Έγραψες αγγλικό γράμμα" hidden>😊</span></div>
+        </div>
+        <div class="language-status" id="languageStatus" role="status" aria-live="polite">Πάτησε πρώτα ΑΛΤ + ΣΙΦΤ.</div>
+      </div>
+      <button type="button" class="basic-done" id="basicDone">Επόμενη ενότητα ➜</button>
+    </div>
+    <div class="feedback"><span class="face" id="face" role="status" aria-label=""></span><button class="reset" id="reset" aria-label="Επανάληψη">↻</button><button class="next" id="next" hidden aria-label="Επόμενο γράμμα">➜</button></div>
+    <div class="keyhelp mode-neutral" id="help">
+      <div class="tipicon" id="tipicon">⌨️</div>
+      <div class="board" aria-label="Πληκτρολόγιο βοήθειας">
+        <div class="keyboard-lamps" aria-label="Ενδείξεις πληκτρολογίου">
+          <div class="lamp-item" title="1ο λαμπάκι ΝΑΜ ΛΟΚ"><span id="numLamp" class="lamp-dot"></span><span class="lamp-number">1</span><span class="lamp-word">ΝΑΜ</span><span class="lamp-word">ΛΟΚ</span></div>
+          <div class="lamp-item" title="2ο λαμπάκι ΚΑΠΣ ΛΟΚ"><span id="capsLamp" class="lamp-dot"></span><span class="lamp-number">2</span><span class="lamp-word">ΚΑΠΣ</span><span class="lamp-word">ΛΟΚ</span></div>
+          <div class="lamp-item" title="3ο λαμπάκι ΑΛΤ + ΣΙΦΤ (εκπαιδευτικό)"><span id="langLamp" class="lamp-dot"></span><span class="lamp-number">3</span><span class="lamp-word">ΑΛΤ</span><span class="lamp-word">ΣΙΦΤ</span></div>
+        </div>
+        <div class="full-keyboard" id="fullKeyboard"></div>
+      </div>
+      <div class="hand" aria-hidden="true">☝️</div>
+      <div class="key-instruction" id="keyInstruction" aria-live="polite"></div>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+  <div class="panel" id="right">
+    <div class="model" id="lower">Α α</div>
+    <div class="boxes" id="rightBoxes"></div>
+  </div>
+</section>
+  <div class="keyboard-credit">Πύλλης Γιώργος</div>
+</main>
+<script>
+// Το πληκτρολόγιο προέρχεται από το ανεβασμένο «Πληκτρολόγιο και Esc.html».
+(function(){
+var K=function(l,w,c,h){return {l:l,w:w||1,c:c,h:h||1};}, S=function(w){return {w:w};};
+  function seq(arr,w){return arr.map(function(a){return K(a[0],w||1,a[1]);});}
+  var F=function(a,b){var o=[];for(var i=a;i<=b;i++)o.push(K('F'+i,1,'F'+i));return o;};
+  var N=function(l,c){return K(l,1,c);};
+  var rows=[
+   {fn:1,cells:[K('Esc',1,'Escape'),S(1)].concat(F(1,4),[S(.5)],F(5,8),[S(.5)],F(9,12),[S(.25),K('PrtSc',1,'PrintScreen'),K('ScrLk',1,'ScrollLock'),K('Pause',1,'Pause'),S(.25),S(4)])},
+   {cells:seq([['`','Backquote'],['1','Digit1'],['2','Digit2'],['3','Digit3'],['4','Digit4'],['5','Digit5'],['6','Digit6'],['7','Digit7'],['8','Digit8'],['9','Digit9'],['0','Digit0'],['-','Minus'],['=','Equal']]).concat([K('Backspace',2,'Backspace'),S(.25),K('Ins',1,'Insert'),K('Home',1,'Home'),K('PgUp',1,'PageUp'),S(.25),K('Num',1,'NumLock'),N('/','NumpadDivide'),N('*','NumpadMultiply'),N('-','NumpadSubtract')])},
+   {cells:[K('Tab',1.5,'Tab')].concat(seq([['Q','KeyQ'],['W','KeyW'],['E','KeyE'],['R','KeyR'],['T','KeyT'],['Y','KeyY'],['U','KeyU'],['I','KeyI'],['O','KeyO'],['P','KeyP'],['[','BracketLeft'],[']','BracketRight']]),[K('\\',1.5,'Backslash'),S(.25),K('Del',1,'Delete'),K('End',1,'End'),K('PgDn',1,'PageDown'),S(.25),N('7','Numpad7'),N('8','Numpad8'),N('9','Numpad9'),K('+',1,'NumpadAdd',2)])},
+   {cells:[K('Caps',1.75,'CapsLock')].concat(seq([['A','KeyA'],['S','KeyS'],['D','KeyD'],['F','KeyF'],['G','KeyG'],['H','KeyH'],['J','KeyJ'],['K','KeyK'],['L','KeyL'],['΄','Semicolon'],["'",'Quote']]),[K('Enter',2.25,'Enter'),S(.25),S(3),S(.25),N('4','Numpad4'),N('5','Numpad5'),N('6','Numpad6'),S(1)])},
+   {cells:[K('Shift',2.25,'ShiftLeft')].concat(seq([['Z','KeyZ'],['X','KeyX'],['C','KeyC'],['V','KeyV'],['B','KeyB'],['N','KeyN'],['M','KeyM'],[',','Comma'],['.','Period'],['/','Slash']]),[K('Shift',2.75,'ShiftRight'),S(.25),S(1),K('↑',1,'ArrowUp'),S(1),S(.25),N('1','Numpad1'),N('2','Numpad2'),N('3','Numpad3'),K('Enter',1,'NumpadEnter',2)])},
+   {cells:[K('Ctrl',1.25,'ControlLeft'),K('Win',1.25,'MetaLeft'),K('Alt',1.25,'AltLeft'),K('',6.25,'Space'),K('Alt',1.25,'AltRight'),K('Win',1.25,'MetaRight'),K('Menu',1.25,'ContextMenu'),K('Ctrl',1.25,'ControlRight'),S(.25),K('←',1,'ArrowLeft'),K('↓',1,'ArrowDown'),K('→',1,'ArrowRight'),S(.25),K('0',2,'Numpad0'),N('.','NumpadDecimal'),S(1)]}
+  ];
+  
+const greekLabels={'KeyW':'Σς','KeyE':'Εε','KeyR':'Ρρ','KeyT':'Ττ','KeyY':'Υυ','KeyU':'Θθ','KeyI':'Ιι','KeyO':'Οο','KeyP':'Ππ','KeyA':'Αα','KeyS':'Σσ','KeyD':'Δδ','KeyF':'Φφ','KeyG':'Γγ','KeyH':'Ηη','KeyJ':'Ξξ','KeyK':'Κκ','KeyL':'Λλ','KeyZ':'Ζζ','KeyX':'Χχ','KeyC':'Ψψ','KeyV':'Ωω','KeyB':'Ββ','KeyN':'Νν','KeyM':'Μμ'};
+const helperKeys={'KeyW':'ς','KeyE':'ε','KeyR':'ρ','KeyT':'τ','KeyY':'υ','KeyU':'θ','KeyI':'ι','KeyO':'ο','KeyP':'π','KeyA':'α','KeyS':'σ','KeyD':'δ','KeyF':'φ','KeyG':'γ','KeyH':'η','KeyJ':'ξ','KeyK':'κ','KeyL':'λ','KeyZ':'ζ','KeyX':'χ','KeyC':'ψ','KeyV':'ω','KeyB':'β','KeyN':'ν','KeyM':'μ','ShiftLeft':'shift','AltLeft':'alt','CapsLock':'caps','NumLock':'num','Backspace':'backspace','Space':'space'};
+const host=document.getElementById('fullKeyboard');
+rows.forEach(r=>{
+  const row=document.createElement('div');row.className='full-row'+(r.fn?' fn':'');
+  r.cells.forEach(k=>{
+    const outer=document.createElement('div');outer.className='full-cell'+(k.c?'':' spacer');
+    outer.style.setProperty('--w',k.w); if(k.h>1)outer.style.setProperty('--h',k.h);
+    if(k.c){
+      const button=document.createElement('button');button.type='button';button.className='key'+(k.l.length>2?' s':'');
+      button.dataset.code=k.c; if(helperKeys[k.c])button.dataset.key=helperKeys[k.c];
+      const label=greekLabels[k.c]||k.l;
+      const primary=document.createElement('span');primary.className='primary-label';primary.textContent=label;
+      const greekKeyNames={
+  KeyQ:';',Semicolon:'ΤΟΝΟΣ',CapsLock:'ΚΑΠΣ ΛΟΚ',NumLock:'ΝΑΜ ΛΟΚ',
+  ShiftLeft:'ΣΙΦΤ',ShiftRight:'ΣΙΦΤ',AltLeft:'ΑΛΤ',AltRight:'ΑΛΤ',
+  ControlLeft:'ΚΟΝΤΡΟΛ',ControlRight:'ΚΟΝΤΡΟΛ',
+  MetaLeft:'ΓΟΥΙΝ',MetaRight:'ΓΟΥΙΝ',ContextMenu:'ΜΕΝΟΥ',
+  Tab:'ΤΑΜΠ',Backspace:'ΜΠΑΚΣΠΕΪΣ',Space:'ΚΕΝΟ/ΔΙΑΣΤΗΜΑ/SPACE',
+  Escape:'ΕΣΚΕΪΠ',Enter:'ΕΝΤΕΡ',NumpadEnter:'ΕΝΤΕΡ',
+  Insert:'ΙΝΣΕΡΤ',Delete:'ΝΤΙΛΙΤ',Home:'ΧΟΜ',End:'ΕΝΝΤ',
+  PageUp:'ΠΕΗΤΖ\nΑΠ',PageDown:'ΠΕΗΤΖ\nΝΤΑΟΥΝ',
+  PrintScreen:'ΠΡΙΝΤ\nΣΚΡΙΝ',ScrollLock:'ΣΚΡΟΛ\nΛΟΚ',Pause:'ΠΑΑΣ',
+  Backquote:'ΒΑΡΕΙΑ',Minus:'ΠΑΥΛΑ',Equal:'ΙΣΟΝ',
+  BracketLeft:'ΑΓΚΥΛΗ',BracketRight:'ΑΓΚΥΛΗ',Backslash:'ΚΑΘΕΤΟΣ',
+  Quote:'ΑΠΟΣΤΡΟΦΟΣ',Comma:'ΚΟΜΜΑ',Period:'ΤΕΛΕΙΑ',Slash:'ΚΑΘΕΤΟΣ',
+  ArrowUp:'ΠΑΝΩ',ArrowDown:'ΚΑΤΩ',ArrowLeft:'ΑΡΙΣΤΕΡΑ',ArrowRight:'ΔΕΞΙΑ',
+  NumpadDivide:'ΚΑΘΕΤΟΣ',NumpadMultiply:'ΕΠΙ',NumpadSubtract:'ΠΛΗΝ',
+  NumpadAdd:'ΣΥΝ',NumpadDecimal:'ΤΕΛΕΙΑ',
+  Digit0:'ΜΗΔΕΝ',Digit1:'ΕΝΑ',Digit2:'ΔΥΟ',Digit3:'ΤΡΙΑ',
+  Digit4:'ΤΕΣΣΕΡΑ',Digit5:'ΠΕΝΤΕ',Digit6:'ΕΞΙ',Digit7:'ΕΠΤΑ',
+  Digit8:'ΟΚΤΩ',Digit9:'ΕΝΝΙΑ'
+};
+for(let i=1;i<=12;i++)greekKeyNames['F'+i]='ΕΦ '+i;
+const secondary=document.createElement('span');secondary.className='secondary-label';
+secondary.textContent=/^Digit[0-9]$/.test(k.c)?'':(greekKeyNames[k.c]||'');
+      // Τα σύμβολα είναι πρόσθετα: οι υπάρχουσες ελληνικές/αγγλικές ονομασίες παραμένουν ίδιες.
+      const digitSymbols={Digit1:'!',Digit2:'@',Digit3:'#',Digit4:'$',Digit5:'%',Digit6:'^',Digit7:'&',Digit8:'*',Digit9:'(',Digit0:')'};
+      if(digitSymbols[k.c]){
+        const symbol=document.createElement('span');
+        symbol.className='digit-symbol';
+        symbol.textContent=digitSymbols[k.c];
+        button.appendChild(symbol);
+        button.classList.add('symbol-number');
+      }
+      const longest=Math.max(...[label,...secondary.textContent.split('\n')].map(x=>x.length));
+      if(longest>=18)button.classList.add('label-very-long');
+      else if(longest>=10)button.classList.add('label-long');
+      button.append(primary,secondary);
+      button.setAttribute('aria-label',k.c==='KeyQ'?'Q, ελληνικό ερωτηματικό ;':k.c==='Semicolon'?'Τόνος (΄)':label+(secondary.textContent?' '+secondary.textContent:''));
+      if(digitSymbols[k.c])button.setAttribute('aria-label',digitSymbols[k.c]+' '+button.getAttribute('aria-label'));
+      // Διακριτά σύμβολα, χωρίς αλλαγή των υπαρχόντων τίτλων.
+      if(k.c==='Backspace'){
+        const icon=document.createElement('span');icon.className='key-art backspace-art';
+        icon.textContent='←'; icon.setAttribute('aria-hidden','true');button.prepend(icon);
+        button.classList.add('key-with-backspace-art');
+      }
+      if(k.c==='ShiftLeft'||k.c==='ShiftRight'){
+        const icon=document.createElement('span');icon.className='key-art shift-art';
+        icon.textContent='⇧';icon.setAttribute('aria-hidden','true');button.prepend(icon);
+        button.classList.add('key-with-shift-art');
+      }
+      if(k.c==='Enter'||k.c==='NumpadEnter'){
+        const icon=document.createElement('span');icon.className='key-art enter-art';
+        icon.textContent='↵';icon.setAttribute('aria-hidden','true');button.append(icon);
+        button.classList.add('key-with-enter-art');
+      }
+      button.addEventListener('pointerdown',e=>e.preventDefault());
+      button.addEventListener('click',()=>window.keyboardVoiceSpeak?.(k.c));
+      outer.appendChild(button);
+    }
+    row.appendChild(outer);
+  });
+  host.appendChild(row);
+});
+const help=document.getElementById('help');
+function resizeKeyboard(){
+  const board=host.parentElement;
+  const main=document.querySelector('main');
+  const widest=Math.max(...rows.map(r=>r.cells.reduce((sum,c)=>sum+c.w,0)));
+  // Πρώτα το μέγιστο πλάτος της διαθέσιμης περιοχής.
+  const availableWidth=Math.max(100,board.clientWidth-12);
+  const byWidth=availableWidth/(widest*1.12);
+  // Έπειτα το ύψος που περισσεύει, μαζί με την οδηγία κάτω από το πληκτρολόγιο.
+  const boardTop=board.getBoundingClientRect().top;
+  const bottom=main.getBoundingClientRect().bottom;
+  const hand=document.querySelector('.hand');
+  const instruction=document.getElementById('keyInstruction');
+  const progress=document.getElementById('progress');
+  const nonBasic=!document.body.classList.contains('basic');
+  const belowHeight=nonBasic ? 0 : (hand?.getBoundingClientRect().height||0)+
+    (instruction?.getBoundingClientRect().height||0)+
+    (progress?.offsetParent?progress.getBoundingClientRect().height:0)+24;
+  const availableHeight=Math.max(75,bottom-boardTop-belowHeight-(nonBasic ? 12 : 38));
+  const byHeight=availableHeight/(7.25*1.12);
+  const unit=Math.max(2.5,Math.min(byWidth,byHeight,52));
+  host.style.setProperty('--U',unit.toFixed(2)+'px');
+  board.style.setProperty('--keyboard-unit',unit.toFixed(2)+'px');
+}
+// Παρακολούθηση μόνο του σταθερού πλαισίου της σελίδας, όχι του ίδιου του πληκτρολογίου.
+new ResizeObserver(()=>requestAnimationFrame(resizeKeyboard)).observe(document.querySelector('main'));
+window.addEventListener('resize',()=>requestAnimationFrame(resizeKeyboard));
+document.querySelectorAll('.section-btn').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(resizeKeyboard)));
+resizeKeyboard();
+})();
+</script>
+<script>
+'use strict';
+const pairs=[["Α","α"],["Τ","τ"],["Π","π"],["Ε","ε"],["Σ","σ","ς"],["Κ","κ"],["Ο","ο"],["Ν","ν"],["Ρ","ρ"],["Ι","ι"],["Θ","θ"],["Μ","μ"],["Η","η"],["Γ","γ"],["Λ","λ"],["Χ","χ"],["Ζ","ζ"],["Υ","υ"],["ΟΥ","ου"],["Ω","ω"],["Β","β"],["Δ","δ"],["Φ","φ"],["Ξ","ξ"],["Ψ","ψ"]];
+const exercises=pairs.map(group=>group.join(''));
+const captions=pairs.map(group=>group.join(' '));
+const lessons=document.getElementById('lessons');
+const left=document.getElementById('leftBoxes'), right=document.getElementById('rightBoxes');
+const face=document.getElementById('face'), help=document.getElementById('help'), tipicon=document.getElementById('tipicon'), next=document.getElementById('next'), keyInstruction=document.getElementById('keyInstruction');
+const keyEls={}; document.querySelectorAll('.board .key[data-key]').forEach(k=>keyEls[k.dataset.key]=k);
+const students=[
+  {container:left,timer:null,waiting:false,held:new Set()},
+  {container:right,timer:null,waiting:false,held:new Set()}
+];
+// Δεν εμφανίζονται αστέρια επιβράβευσης στην Άσκηση 5.
+function showReward(){}
+function awardIfCompleted(){}
+let ix=0;
+let section='lampAlt';
+let lampFinished={lampAlt:false,lampCaps:false,lampNum:false};
+let lampCapsSeenOn=false;
+let lampNumSeenOn=false;
+let basicTrialStep=0;
+let capsPracticeStep=0;
+let shiftPracticeStep=0;
+let shiftLastPress=false;
+let shiftPracticeAccepted=0;
+let wrongLanguageHint=false; // Φωτεινή υπόδειξη ΑΛΤ + ΣΙΦΤ όταν πληκτρολογούνται αγγλικά.
+let shiftAccepting=false;
+let capsPracticeTransitionPending=false;
+let languageComboReady=false;
+let languageTrialStart=0;
+let trialTimeout=null;
+const sectionNav=[['sectionLampAlt','lampAlt'],['sectionLanguage','language'],['sectionShiftPractice','shiftPractice'],['sectionBackspace','backspace'],['sectionLetters','letters'],['sectionLampCaps','lampCaps'],['sectionCapsPractice','capsPractice'],['sectionLampNum','lampNum']];
+const basicStepEl=document.getElementById('basicStep');
+const basicTitle=document.getElementById('basicTitle');
+const basicDescription=document.getElementById('basicDescription');
+const basicDone=document.getElementById('basicDone');
+const languageTrial=document.getElementById('languageTrial');
+const languageInput=document.getElementById('languageInput');
+const languageMixedSmile=document.getElementById('languageMixedSmile');
+const languageEnglishSmile=document.getElementById('languageEnglishSmile');
+function refreshLanguageMixedSmile(){
+  const upper=languageInput.value;
+  const lower=document.getElementById('shiftLowerInput').value;
+  const greekUpper=/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
+  const englishLower=/[A-Za-z]/.test(lower);
+  // Άσκηση 3: κάθε πεδίο επιβραβεύεται ανεξάρτητα μόλις γραφτεί σωστό σίγμα.
+  const sigmaUpper=/[ΣS]/.test(upper);
+  const sigmaLower=/[σs]/.test(lower);
+  languageMixedSmile.hidden=section==='language'?!greekUpper:section==='shiftPractice'?!sigmaUpper:section==='backspace'?!backspaceHadSuccess:true;
+  languageEnglishSmile.hidden=section==='language'?!englishLower:section==='shiftPractice'?!sigmaLower:true;
+  languageMixedSmile.setAttribute('aria-label',section==='backspace'?'Μπράβο! Διέγραψες σωστά με το ΜΠΑΚΣΠΕΪΣ':section==='shiftPractice'?'Μπράβο! Έγραψες σωστό κεφαλαίο Σ ή S':'Μπράβο! Έγραψες ελληνικό γράμμα');
+  languageEnglishSmile.setAttribute('aria-label',section==='shiftPractice'?'Μπράβο! Έγραψες σωστό μικρό σ ή s':'Μπράβο! Έγραψες αγγλικό γράμμα');
+}
+const shiftLowerArea=document.getElementById('shiftLowerArea');
+const shiftLowerInput=document.getElementById('shiftLowerInput');
+// Άσκηση 2, 3 και 4: κάθε πεδίο έχει ανεξάρτητη υπόδειξη κλικ.
+// Η αυτόματη εστίαση δεν θεωρείται κλικ του μαθητή.
+const fieldClicked={
+  language:{greek:false,english:false},
+  shiftPractice:{greek:false,english:false},
+  capsPractice:{greek:false,english:false},
+  backspace:{greek:false,english:false}
+};
+const greekClickGuide=document.getElementById('greekClickGuide');
+const englishClickGuide=document.getElementById('englishClickGuide');
+function refreshFieldClickGuides(){
+  const state=fieldClicked[section];
+  greekClickGuide.hidden=!state||state.greek||(section==='backspace'&&backspaceDone);
+  englishClickGuide.hidden=!state||section==='backspace'||state.english;
+}
+languageInput.addEventListener('click',()=>{
+  if(fieldClicked[section]){
+    fieldClicked[section].greek=true;
+    refreshFieldClickGuides();
+  }
+});
+shiftLowerInput.addEventListener('click',()=>{
+  if(fieldClicked[section]){
+    fieldClicked[section].english=true;
+    refreshFieldClickGuides();
+  }
+});
+
+const languageStatus=document.getElementById('languageStatus');
+const flagTrial=document.getElementById('flagTrial');
+const flagBox=document.getElementById('flagBox');
+const flagLabel=document.getElementById('flagLabel');
+const flagNote=document.getElementById('flagNote');
+const lampTraining=document.getElementById('lampTraining');
+let numOn=false;
+// Εκπαιδευτική ένδειξη: αναμμένο = Ελληνικά, σβηστό = Αγγλικά.
+// Ο browser δεν εκθέτει άμεσα την επιλεγμένη διάταξη πληκτρολογίου.
+// Διορθώνουμε την εκτίμηση από πραγματικούς χαρακτήρες που πληκτρολογούνται.
+let languageIndicator=false;
+let languageVerified=false;
+let comboHandled=false;
+function observeLanguageFromText(value){
+  const letters=String(value||'').match(/[A-Za-zΑ-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/g);
+  if(!letters||!letters.length)return;
+  const latest=letters[letters.length-1];
+  const greek=/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(latest);
+  const english=/[A-Za-z]/.test(latest);
+  if(!greek&&!english)return;
+  languageVerified=true;
+  if(languageIndicator!==greek){languageIndicator=greek;updateLamps();}
+}
+function updateLamps(){
+  const capsTraining=(section==='lampCaps'||section==='capsPractice');
+  for(const [id,on] of [['numLamp',numOn],['bigNumLamp',numOn],['capsLamp',capsOn],['bigCapsLamp',capsOn],['langLamp',languageIndicator],['bigLangLamp',languageIndicator]]){
+    const node=document.getElementById(id);
+    if(!node)continue;
+    node.classList.toggle('lit',on);
+    if(id==='capsLamp' || id==='bigCapsLamp') node.classList.toggle('caps-training',capsTraining);
+    node.setAttribute('aria-label',on?'Αναμμένο':'Σβηστό');
+  }
+}
+function syncNumLock(e){
+  if(typeof e.getModifierState==='function'){
+    const state=e.getModifierState('NumLock');
+    if(e.key==='NumLock'||numOn!==state){numOn=state;updateLamps();}
+  }
+  if(section==='lampNum' && e.type==='keydown' && e.key==='NumLock' && !e.repeat){
+    if(numOn)lampNumSeenOn=true;
+    if(lampNumSeenOn && !numOn)lampFinished.lampNum=true;
+    renderBasic();
+  }
+}
+function toggleLanguageIndicator(){
+  languageIndicator=!languageIndicator;
+  languageVerified=false;
+  if(wrongLanguageHint){
+    wrongLanguageHint=false;
+    if(section==='shiftPractice'||section==='capsPractice')
+      requestAnimationFrame(()=>renderBasic());
+  }
+  updateLamps();
+}
+function detectLanguageCombo(e){
+  const alt=(e.key==='Alt'||e.code==='AltLeft'||e.code==='AltRight');
+  const shift=(e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight');
+  if(alt)modifierKeysDown.add('Alt');
+  if(shift)modifierKeysDown.add('Shift');
+  const both=(e.altKey&&e.shiftKey)||
+    (modifierKeysDown.has('Alt')&&modifierKeysDown.has('Shift'));
+  if(!both||comboHandled||e.repeat)return false;
+  comboHandled=true;
+  toggleLanguageIndicator();
+  return true;
+}
+
+function setLanguageStatus(message,kind=''){
+  languageStatus.textContent=message;
+  languageStatus.className='language-status'+(kind?' '+kind:'');
+}
+function setDemoFlag(lang=''){
+  basicDemoLanguage=lang;
+  if(lang==='el'){flagBox.textContent='ΑΒΓ';flagLabel.textContent='Ελληνικά';}
+  else if(lang==='en'){flagBox.textContent='ABC';flagLabel.textContent='Αγγλικά';}
+  else{flagBox.textContent='⌨️';flagLabel.textContent='Πάτησε ΑΛΤ + ΣΙΦΤ ή ΚΑΠΣ ΛΟΚ.';}
+}
+function renderBasic(){
+  if(section==='letters')return;
+  document.body.classList.add('basic');
+  sectionNav.forEach(([id,name])=>document.getElementById(id).classList.toggle('chosen',section===name));
+  document.getElementById('capsOffWarning').hidden=(section!=='language');
+  refreshLanguageMixedSmile();
+  refreshFieldClickGuides();
+  clearActiveKeys();
+  basicDone.style.display='none';
+  flagTrial.style.display='none';
+  languageTrial.style.display='none';
+  shiftLowerArea.hidden=true;
+  lampTraining.style.display='none';
+  lampTraining.querySelectorAll('[data-lamp-step]').forEach((el,i)=>{
+    el.style.display= i===({lampAlt:0,lampCaps:1,lampNum:2}[section])?'flex':'none';
+  });
+  if(section==='lampAlt'){
+    basicStepEl.textContent='Άσκηση 1 από 8';
+    basicTitle.textContent='Λαμπάκι ΑΛΤ + ΣΙΦΤ';
+    basicDescription.textContent='Πάτησε μαζί ΑΛΤ + ΣΙΦΤ. Παρατήρησε το τρίτο λαμπάκι στην εικόνα του πληκτρολογίου. Πάτησε ξανά τα δύο πλήκτρα για να δεις τι κάνουν.';
+    keyInstruction.textContent=lampFinished.lampAlt?'⭐ Μπράβο! Πάτησες ΑΛΤ + ΣΙΦΤ':'ΑΛΤ + ΣΙΦΤ (αλλαγή γλώσσας)';
+    tipicon.textContent=lampFinished.lampAlt?'⭐':'💡';
+    keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');
+    basicDone.style.display=lampFinished.lampAlt?'inline-block':'none';
+  }else if(section==='language'){
+    basicStepEl.textContent='Άσκηση 2 από 8';
+    basicTitle.textContent='ΑΛΤ + ΣΙΦΤ — Δοκιμή ΑΒΓ / ABC';
+    basicDescription.textContent='Γράψε ελληνικά γράμματα στο επάνω πλαίσιο και αγγλικά γράμματα στο κάτω. Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.';
+    document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Ελληνικά γράμματα:';
+    languageInput.placeholder='Γράψε ελληνικά γράμματα (ΑΒΓ...)';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Αγγλικά γράμματα:';
+    shiftLowerInput.placeholder='Γράψε αγγλικά γράμματα (ABC...)';
+    languageInput.readOnly=false;
+    shiftLowerInput.readOnly=false;
+    shiftLowerArea.hidden=false;
+    languageTrial.style.display='flex';
+    keyInstruction.textContent='Γράψε ΑΒΓ επάνω και ABC κάτω';
+    tipicon.textContent='ΑΒΓ / ABC';
+    if(!languageComboReady){keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');}
+    setLanguageStatus('Γράψε ελληνικά επάνω και αγγλικά κάτω. Κάθε πλαίσιο δείχνει 😊 μόλις γράψεις ένα σωστό γράμμα.');
+  }else if(section==='shiftPractice'){
+    basicStepEl.textContent='Άσκηση 3 από 8';
+    basicTitle.textContent='Μαθαίνω το ΣΙΦΤ';
+    basicDescription.textContent='Γράψε πολλά Σ ή σ και πολλά S. Στο επάνω πλαίσιο γράψε κεφαλαία Σ και S με ΣΙΦΤ. Στο κάτω γράψε μικρά σ και s χωρίς ΣΙΦΤ.';
+    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία Σ και S (με ΣΙΦΤ):';
+    languageInput.placeholder='Γράψε πολλά Σ ή σ και πολλά S';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρά σ και s (χωρίς ΣΙΦΤ):';
+    shiftLowerInput.placeholder='Γράψε πολλά σ και s';
+    shiftLowerArea.hidden=false;
+    languageTrial.style.display='flex';
+    languageInput.readOnly=capsOn;
+    shiftLowerInput.readOnly=capsOn;
+    keyInstruction.textContent=capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΣΙΦΤ + γράμμα (κεφαλαίο) · Χωρίς ΣΙΦΤ (μικρό)';
+    tipicon.textContent='⇧';
+    // Η υπόδειξη ακολουθεί το ενεργό πεδίο: ΣΙΦΤ μόνο στα κεφαλαία.
+    // Η λάθος γλώσσα έχει προτεραιότητα και δείχνει ΑΛΤ + ΣΙΦΤ.
+    if(capsOn)keyEls.caps.classList.add('active');
+    else if(document.activeElement!==shiftLowerInput){
+      keyEls.shift.classList.add('active');
+    }
+    setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':
+      'Γράψε Σ ή S επάνω και σ ή s κάτω. Κάθε πλαίσιο δείχνει 😊 μόλις γράψεις σωστά.');
+  }else if(section==='lampCaps'){
+    basicStepEl.textContent='Άσκηση 6 από 8';
+    basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
+    basicDescription.textContent='Πάτησε ΚΑΠΣ ΛΟΚ για να ανάψει το δεύτερο λαμπάκι και πάτησέ το ξανά για να σβήσει.';
+    keyInstruction.textContent=lampFinished.lampCaps?'⭐ Μπράβο! Το λαμπάκι έσβησε':(capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΚΑΠΣ ΛΟΚ (άναψε το λαμπάκι)');
+    tipicon.textContent=lampFinished.lampCaps?'⭐':'💡';
+    keyEls.caps.classList.add('active');
+    basicDone.style.display=lampFinished.lampCaps?'inline-block':'none';
+  }else if(section==='capsPractice'){
+    basicStepEl.textContent='Άσκηση 7 από 8';
+    basicTitle.textContent='ΚΑΠΣ ΛΟΚ — Κεφαλαία και μικρά';
+    basicDescription.textContent='Άναψε το ΚΑΠΣ ΛΟΚ και γράψε όσα κεφαλαία ελληνικά γράμματα θέλεις στο επάνω πλαίσιο. Σβήσε το ΚΑΠΣ ΛΟΚ και γράψε όσα μικρά θέλεις στο κάτω πλαίσιο, χωρίς ΣΙΦΤ.';
+    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία γράμματα (με ΚΑΠΣ ΛΟΚ):';
+    languageInput.placeholder='Γράψε όσα κεφαλαία θέλεις';
+    shiftLowerArea.hidden=false;
+    shiftLowerInput.placeholder='Γράψε όσα μικρά θέλεις';
+    languageTrial.style.display='flex';
+    languageInput.readOnly=!capsOn;
+    shiftLowerInput.readOnly=capsOn;
+    keyInstruction.textContent=capsOn?'Γράμμα (κεφαλαίο με ΚΑΠΣ ΛΟΚ)':'ΚΑΠΣ ΛΟΚ (άναψε για κεφαλαία · σβήσε για μικρά)';
+    tipicon.textContent='ΚΑΠΣ ΛΟΚ';
+    if(wrongLanguageHint){
+      keyEls.alt.classList.add('active');
+      keyEls.shift.classList.add('active','active-delay');
+    }else if(document.activeElement!==shiftLowerInput) keyEls.caps.classList.add('active');
+    setLanguageStatus(wrongLanguageHint?'Μήπως δεν έχεις αλλάξει τη γλώσσα; Πάτησε ΑΛΤ + ΣΙΦΤ.':
+      capsOn?'Γράψε κεφαλαία στο επάνω πλαίσιο.':
+      'Γράψε μικρά στο κάτω πλαίσιο ή άναψε το ΚΑΠΣ ΛΟΚ για κεφαλαία.',
+      wrongLanguageHint?'wrong':'');
+  }else if(section==='lampNum'){
+    basicStepEl.textContent='Άσκηση 8 από 8';
+    basicTitle.textContent='Λαμπάκι ΝΑΜ ΛΟΚ';
+    basicDescription.textContent='Πάτησε ΝΑΜ ΛΟΚ για να ανάψει το πρώτο λαμπάκι, και πάτησέ το ξανά για να σβήσει. Αν δεν υπάρχει πλήκτρο ΝΑΜ ΛΟΚ, μπορείς να προχωρήσεις.';
+    keyInstruction.textContent=lampFinished.lampNum?'⭐ Μπράβο! Το λαμπάκι έσβησε':(numOn?'ΝΑΜ ΛΟΚ (σβήσε το λαμπάκι)':'ΝΑΜ ΛΟΚ (άναψε το λαμπάκι)');
+    tipicon.textContent=lampFinished.lampNum?'⭐':'💡';
+    basicDone.style.display='inline-block';
+    basicDone.textContent=lampFinished.lampNum?'Επόμενη άσκηση ➜':'Δεν έχω ΝΑΜ ΛΟΚ — Συνέχεια ➜';
+    if(keyEls.num)keyEls.num.classList.add('active');
+  }else if(section==='backspace'){
+    basicStepEl.textContent='Άσκηση 4 από 8';
+    basicTitle.textContent=backspaceDone?'⭐ Μπράβο!':'Μαθαίνω το ΜΠΑΚΣΠΕΪΣ';
+    basicDescription.textContent=backspaceDone?'Έσβησες όλα τα γράμματα!':'Σβήσε όλα τα γράμματα, ένα-ένα, πατώντας ΜΠΑΚΣΠΕΪΣ.';
+    keyInstruction.textContent=backspaceDone?'⭐ Μπράβο!':'ΜΠΑΚΣΠΕΪΣ (σβήνει το προηγούμενο γράμμα)';
+    tipicon.textContent=backspaceDone?'⭐':'⌫';
+    languageTrial.style.display='flex';
+    document.querySelector('label[for="languageInput"]').textContent='Σβήσε τα γράμματα του πλαισίου:';
+    languageInput.readOnly=backspaceDone;
+    if(!backspaceDone){keyEls.backspace.classList.add('active');setLanguageStatus('Πάτησε ΜΠΑΚΣΠΕΪΣ μέχρι να αδειάσει το πλαίσιο.');}
+    basicDone.style.display=backspaceDone?'inline-block':'none';
+  }
+  basicDone.style.display='none';
+  refreshFieldClickGuides();
+  refreshLanguageMixedSmile();
+  updateLamps();
+}
+// Οι υποδείξεις ακολουθούν αμέσως την επιλογή επάνω/κάτω πεδίου.
+for(const field of [languageInput,shiftLowerInput]){
+  field.addEventListener('focus',()=>{
+    if(section==='shiftPractice'||section==='capsPractice') renderBasic();
+  });
+}
+function basicLanguageInput(){
+  if(section!=='language' && section!=='capsPractice' && section!=='shiftPractice')return;
+  const value=languageInput.value;
+  refreshLanguageMixedSmile();
+  const greek=(value.match(/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/g)||[]).length;
+  const english=(value.match(/[A-Za-z]/g)||[]).length;
+  if(section==='language'){
+    const greekUpper=/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(languageInput.value);
+    const englishLower=/[A-Za-z]/.test(shiftLowerInput.value);
+    if(greekUpper&&englishLower){
+      setLanguageStatus('Μπράβο! Έγραψες ελληνικά επάνω και αγγλικά κάτω. 😊','good');
+    }else{
+      setLanguageStatus(greekUpper?'Τώρα γράψε αγγλικά στο κάτω πλαίσιο.':
+        englishLower?'Τώρα γράψε ελληνικά στο επάνω πλαίσιο.':
+        'Γράψε ελληνικά επάνω και αγγλικά κάτω.');
+    }
+  }else if(section==='shiftPractice'){
+    return; // Δεν κλειδώνουν τα πεδία με όριο γραμμάτων.
+  }else{
+    // Η άσκηση 7 επιτρέπει απεριόριστη πληκτρολόγηση σε δύο πεδία.
+    return;
+  }
+}
+function shiftGuard(e){if(section==='shiftPractice'||section==='capsPractice'||section==='language')e.preventDefault();}
+languageInput.addEventListener('paste',shiftGuard);
+shiftLowerInput.addEventListener('paste',shiftGuard);
+languageInput.addEventListener('drop',shiftGuard);
+shiftLowerInput.addEventListener('drop',shiftGuard);
+// Όταν αλλάζει το επιλεγμένο πεδίο της Άσκησης 3, ανανεώνονται τα βελάκια.
+for(const field of [languageInput,shiftLowerInput]){
+  field.addEventListener('focus',()=>{
+    if(section==='shiftPractice')renderBasic();
+  });
+}
+languageInput.addEventListener('input',e=>{
+  if(section!=='backspace'||backspaceDone)return;
+  // Επιβράβευση μόνο μετά από διαγραφή με το πλήκτρο ΜΠΑΚΣΠΕΪΣ.
+  if(e.inputType==='deleteContentBackward'){
+    backspaceHadSuccess=true;
+    refreshLanguageMixedSmile();
+  }
+});
+languageInput.addEventListener('input',basicLanguageInput);
+shiftLowerInput.addEventListener('input',()=>{if(section==='language')basicLanguageInput();else if(section==='shiftPractice')refreshLanguageMixedSmile();});
+languageInput.addEventListener('paste',e=>{if(section==='backspace')e.preventDefault();});
+languageInput.addEventListener('drop',e=>{if(section==='backspace')e.preventDefault();});
+let backspaceDone=false;
+let backspaceHadSuccess=false;
+let capsStep=0;
+function switchSection(to){
+  if(section==='letters'&&capsOn&&to!=='capsPractice'&&to!=='lampCaps'&&to!=='shiftPractice')return;
+  clearTimeout(trialTimeout); trialTimeout=null;
+  wrongLanguageHint=false;
+  section=to;
+  document.body.classList.toggle('basic',to!=='letters');
+  document.body.classList.toggle('exercise-five',to==='letters');
+  document.body.classList.toggle('keyboard-backspace-mode',to==='backspace');
+  sectionNav.forEach(([id,name])=>document.getElementById(id).classList.toggle('chosen',to===name));
+  if(to==='lampAlt'||to==='lampCaps'||to==='lampNum'){
+    if(to==='lampAlt')lampFinished.lampAlt=false;
+    if(to==='lampCaps'){lampFinished.lampCaps=false;lampCapsSeenOn=capsOn;}
+    if(to==='lampNum'){lampFinished.lampNum=false;lampNumSeenOn=numOn;}
+    renderBasic();
+  }else if(to==='language'){
+    fieldClicked.language.greek=false;fieldClicked.language.english=false;
+    basicTrialStep=0;languageComboReady=false;languageTrialStart=0;languageInput.value='';shiftLowerInput.value='';languageInput.readOnly=false;shiftLowerInput.readOnly=false;renderBasic();languageInput.focus();
+  }else if(to==='shiftPractice'){
+    fieldClicked.shiftPractice.greek=false;fieldClicked.shiftPractice.english=false;
+    shiftPracticeStep=0;shiftPracticeAccepted=0;shiftAccepting=false;
+    wrongLanguageHint=false;
+    languageInput.value='';shiftLowerInput.value='';renderBasic();if(!capsOn)languageInput.focus();
+  }else if(to==='capsPractice'){
+    fieldClicked.capsPractice.greek=false;fieldClicked.capsPractice.english=false;
+    capsPracticeStep=0;languageInput.value='';shiftLowerInput.value='';renderBasic();(capsOn?languageInput:shiftLowerInput).focus();
+  }else if(to==='backspace'){
+    fieldClicked.backspace.greek=false;fieldClicked.backspace.english=false;
+    backspaceHadSuccess=false;backspaceDone=false;languageInput.value='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';renderBasic();languageInput.focus();languageInput.setSelectionRange(languageInput.value.length,languageInput.value.length);
+  }else setLesson(ix);
+}
+
+let capsOn=false;
+let basicDemoLanguage='';
+let waitingForLanguageSwitch=false;
+const modifierKeysDown=new Set();
+const capsLamp=document.getElementById('capsLamp');
+function setCaps(on){
+  if(capsOn===on)return;
+  capsOn=on;
+  document.body.classList.toggle('caps-locked',on);
+  updateLamps();
+  if(section==='lampCaps'){
+    if(on)lampCapsSeenOn=true;
+    if(!on && lampCapsSeenOn)lampFinished.lampCaps=true;
+    renderBasic();return;
+  }
+  if(section==='capsPractice'){renderBasic();return;}
+  if(section!=='letters'){renderBasic();return;}
+  if(on){feedback(false);setHelp('caps');}
+  else{feedback(null);const field=document.activeElement?.classList?.contains('cell')?document.activeElement:firstMissing(students[0]);if(field)updateHelpFromInput(field,'neutral');else setHelp('neutral',exercises[ix][0]);}
+}
+
+function completed(st){return [...st.container.children].every(x=>x.classList.contains('good'));}
+function feedback(v){face.textContent=v===true?'😊':v===false?'☹️':'';face.setAttribute('aria-label',v===true?'Σωστά':v===false?'Λάθος':'');}
+function clearActiveKeys(){Object.values(keyEls).forEach(el=>el.classList.remove('active','active-delay','on'));}
+function keyForChar(ch){const map={'Α':'α','α':'α','Τ':'τ','τ':'τ','Π':'π','π':'π','Ε':'ε','ε':'ε','Σ':'σ','σ':'σ','ς':'ς','Κ':'κ','κ':'κ','Ο':'ο','ο':'ο','Ν':'ν','ν':'ν','Ρ':'ρ','ρ':'ρ','Ι':'ι','ι':'ι','Θ':'θ','θ':'θ','Μ':'μ','μ':'μ','Η':'η','η':'η','Γ':'γ','γ':'γ','Λ':'λ','λ':'λ','Χ':'χ','χ':'χ','Ζ':'ζ','ζ':'ζ','Υ':'υ','υ':'υ','Ω':'ω','ω':'ω','Β':'β','β':'β','Δ':'δ','δ':'δ','Φ':'φ','φ':'φ','Ξ':'ξ','ξ':'ξ','Ψ':'ψ','ψ':'ψ'}; return map[ch]||'';}
+function expectedForValue(value,target){let i=0; while(i<value.length && i<target.length && value[i]===target[i]) i++; return target[Math.min(i,target.length-1)]||target[0]||'';}
+function setHelp(mode='neutral', expectedChar=''){
+  if(section!=='letters'){renderBasic();return;}
+  if(capsOn){
+    help.className='keyhelp mode-caps';
+    clearActiveKeys();
+    keyEls.caps.classList.add('active');
+    tipicon.textContent='ΚΑΠΣ ΛΟΚ';
+    keyInstruction.textContent='ΚΑΠΣ ΛΟΚ (πάτησε για να σβήσει)';
+    return;
+  }
+  help.className='keyhelp mode-'+mode;
+  clearActiveKeys();
+  const displayLetter=expectedChar||'';
+  tipicon.textContent=displayLetter||'⌨️';
+  const key=keyForChar(expectedChar);
+  const isUppercase = !!expectedChar && expectedChar === expectedChar.toLocaleUpperCase('el') && expectedChar !== expectedChar.toLocaleLowerCase('el');
+  if(mode==='language'){
+    waitingForLanguageSwitch=true;
+    // Πρώτα αλλάζουμε γλώσσα: κανένα γράμμα δεν φωτίζεται ακόμα.
+    if(keyEls.alt) keyEls.alt.classList.add('active');
+    if(keyEls.shift) keyEls.shift.classList.add('active','active-delay');
+    tipicon.textContent='ΑΛΤ + ΣΙΦΤ';
+    keyInstruction.textContent='ΑΛΤ + ΣΙΦΤ (ελληνικά)';
+  } else {
+    waitingForLanguageSwitch=false;
+    // Μόνο όταν γράφουμε ελληνικά δείχνουμε το επόμενο γράμμα.
+    if(key && keyEls[key]) keyEls[key].classList.add('active');
+    if(isUppercase && keyEls.shift) keyEls.shift.classList.add('active'); // Άσκηση 5: αναβοσβήνει το ΣΙΦΤ όταν ζητείται κεφαλαίο.
+    keyInstruction.textContent=isUppercase?'ΣΙΦΤ + '+expectedChar+' (κεφαλαίο γράμμα)':expectedChar+' (μικρό γράμμα)';
+  }
+}
+function showLessons(){lessons.replaceChildren(); captions.forEach((cap,j)=>{const b=document.createElement('button'); b.className='lesson'+(j===ix?' active':''); b.textContent=(j+1)+' '+cap; b.onclick=()=>setLesson(j); lessons.append(b);});}
+function showProgress(){const progress=document.getElementById('progress'); progress.replaceChildren(); for(let i=0;i<8;i++){const d=document.createElement('span'); d.className='dot'; if(i<students.filter(completed).length) d.classList.add('on'); progress.append(d);} }
+function firstMissing(st){return [...st.container.children].find(x=>!x.classList.contains('good'));}
+function updateHelpFromInput(inp, mode='neutral'){const target=exercises[ix]; setHelp(mode, expectedForValue(inp.value,target));}
+function advance(st){
+  const missing=firstMissing(st);
+  if(missing){missing.focus();updateHelpFromInput(missing,'neutral');}
+  else {
+    awardIfCompleted(st);
+    if(students.every(completed)){next.hidden=ix>=exercises.length-1;feedback(true);setHelp('neutral',exercises[ix][0]);}
+  }
+  showProgress();
+}
+function success(inp,st){inp.dataset.safe=inp.value;inp.readOnly=true; inp.classList.remove('bad'); inp.classList.add('good','wait'); feedback(true); setHelp('neutral', exercises[ix][0]); st.waiting=true; st.timer=setTimeout(()=>{inp.classList.remove('wait'); st.waiting=false; st.timer=null; advance(st);},1000);}
+function handle(inp,st){if(capsOn){inp.value=inp.dataset.safe||'';return;}if(st.waiting||inp.readOnly) return; const target=exercises[ix], val=inp.value; if(!val){inp.classList.remove('bad'); feedback(null); setHelp('neutral', target[0]); return;} const expected=expectedForValue(val,target); const correctPrefixLen=(()=>{let i=0; while(i<val.length && i<target.length && val[i]===target[i]) i++; return i;})(); const remainder=val.slice(correctPrefixLen); if(/[A-Za-z]/.test(remainder)){ inp.value=val.slice(0,correctPrefixLen);inp.dataset.safe=inp.value; inp.classList.add('bad'); feedback(false); setHelp('language', expected); return; } if(val===target){ success(inp,st); return; } if(target.startsWith(val)){inp.dataset.safe=val; inp.classList.remove('bad'); feedback(null); setHelp('neutral', expectedForValue(val,target)); return; } const typedWrong=val[correctPrefixLen]||''; inp.value=val.slice(0,correctPrefixLen);inp.dataset.safe=inp.value; inp.classList.add('bad'); const sigmaConfusion=(expected==='σ'&&typedWrong==='ς')||(expected==='ς'&&typedWrong==='σ'); const cap=!sigmaConfusion && typedWrong && typedWrong.toLocaleLowerCase('el')===expected.toLocaleLowerCase('el') && typedWrong!==expected; feedback(false); setHelp(cap?'capital':'letter', expected); }
+function make(st,label){st.container.replaceChildren(); const target=exercises[ix]; for(let n=0;n<8;n++){const inp=document.createElement('input'); inp.type='text'; inp.className='cell'; inp.maxLength=target.length; inp.autocomplete='off'; inp.spellcheck=false; inp.autocapitalize='off'; inp.setAttribute('aria-label',label+' τετράγωνο '+(n+1)); inp.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.repeat||st.waiting||inp.readOnly||(e.key.length===1&&st.held.has(e.code))){ e.preventDefault(); return; } if(e.key.length===1) st.held.add(e.code); }); inp.addEventListener('keyup',e=>{ if(e.key.length===1) st.held.delete(e.code); }); inp.addEventListener('input',()=>handle(inp,st)); inp.addEventListener('paste',e=>e.preventDefault()); inp.addEventListener('focus',()=>updateHelpFromInput(inp,'neutral')); st.container.append(inp);} }
+function setLesson(n){if(capsOn)return;waitingForLanguageSwitch=false;modifierKeysDown.clear();for(const st of students){clearTimeout(st.timer); st.timer=null; st.waiting=false; st.held.clear();} ix=n; students.forEach(st=>showReward(st)); document.getElementById('upper').textContent=captions[n]; document.getElementById('lower').textContent=captions[n]; make(students[0],'Αριστερά'); make(students[1],'Δεξιά'); feedback(null); next.hidden=true; showLessons(); showProgress(); const first=firstMissing(students[0]); if(first) first.focus(); setHelp('neutral', exercises[ix][0]); }
+// Το Caps Lock επιτρέπεται να αλλάξει κατάσταση, όλες οι υπόλοιπες ενέργειες μπλοκάρονται.
+window.addEventListener('keydown',e=>{
+  syncNumLock(e);
+  const comboNow=detectLanguageCombo(e);
+  if(e.key==='CapsLock'&&!e.repeat)setCaps(!capsOn);
+  else if(e.key!=='CapsLock' && typeof e.getModifierState==='function')setCaps(e.getModifierState('CapsLock'));
+  if(section==='lampAlt'){
+    if(comboNow){lampFinished.lampAlt=true;renderBasic();}
+    if(!['Alt','Shift','CapsLock','NumLock'].includes(e.key))e.preventDefault();
+    return;
+  }
+  if(section==='lampCaps'||section==='lampNum'){
+    if(!['Alt','Shift','CapsLock','NumLock'].includes(e.key))e.preventDefault();
+    return;
+  }
+  if(section==='language'){
+    if(comboNow){
+      languageComboReady=true;
+      renderBasic();
+      if(e.target!==languageInput && e.target!==shiftLowerInput)languageInput.focus();
+    }
+    if(e.key.length===1 && e.target!==languageInput && e.target!==shiftLowerInput)
+      languageInput.focus();
+    if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
+      const greekField=e.target===languageInput;
+      const correct=greekField?/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(e.key):/^[A-Za-z]$/.test(e.key);
+      if(!correct){
+        e.preventDefault();
+        setLanguageStatus(greekField?'Εδώ γράφουμε ελληνικά. Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.':
+          'Εδώ γράφουμε αγγλικά. Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.','wrong');
+      }
+    }
+    return;
+  }
+  if(section==='shiftPractice'){
+    if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
+      const upper=e.target===languageInput;
+      const validSigma=upper?/^[ΣS]$/.test(e.key):/^[σs]$/.test(e.key);
+      if(capsOn || e.shiftKey!==upper || !validSigma){
+        e.preventDefault();
+        setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':upper?
+          'Κράτησε το ΣΙΦΤ και γράψε Σ ή S.':
+          'Άφησε το ΣΙΦΤ και γράψε σ ή s.','wrong');
+      }else{
+        setLanguageStatus('Συνέχισε με ελληνικό και αγγλικό σίγμα!','good');
+      }
+    }
+    return;
+  }
+  if(section==='capsPractice'){
+    if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
+      const upper=e.target===languageInput;
+      const validGreek=/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(e.key);
+      const validCase=upper
+        ? e.key===e.key.toLocaleUpperCase('el') && e.key!==e.key.toLocaleLowerCase('el')
+        : e.key===e.key.toLocaleLowerCase('el') && e.key!==e.key.toLocaleUpperCase('el');
+      if(capsOn!==upper || e.shiftKey || !validGreek || !validCase){
+        e.preventDefault();
+        if(/[A-Za-z]/.test(e.key)){
+          wrongLanguageHint=true;
+          renderBasic();
+        }
+        setLanguageStatus(wrongLanguageHint?'Μήπως δεν έχεις αλλάξει τη γλώσσα; Πάτησε ΑΛΤ + ΣΙΦΤ.':upper?'Άναψε το ΚΑΠΣ ΛΟΚ και γράψε κεφαλαία χωρίς ΣΙΦΤ.':'Σβήσε το ΚΑΠΣ ΛΟΚ και γράψε μικρά χωρίς ΣΙΦΤ.','wrong');
+      }else {
+        if(wrongLanguageHint){wrongLanguageHint=false;renderBasic();}
+        setLanguageStatus('⭐ Μπράβο! Συνέχισε όσο θέλεις.','good');
+      }
+    }
+    return;
+  }
+  if(section==='backspace'){
+    if(e.key==='Backspace'&&e.target===languageInput&&!backspaceDone&&languageInput.value){
+      requestAnimationFrame(()=>{
+        if(section==='backspace'){
+          backspaceHadSuccess=true;
+          refreshLanguageMixedSmile();
+          if(languageInput.value===''){backspaceDone=true;renderBasic();}
+        }
+      });
+    }
+    if(!['CapsLock','Alt','Shift','NumLock'].includes(e.key)&&(e.key!=='Backspace'||e.target!==languageInput)){e.preventDefault();return;}
+    return;
+  }
+  if(capsOn && e.key!=='CapsLock'){e.preventDefault();e.stopImmediatePropagation();return;}
+  if(waitingForLanguageSwitch && comboNow){
+    waitingForLanguageSwitch=false;
+    const current=document.activeElement;
+    const input=current&&current.classList&&current.classList.contains('cell')?current:firstMissing(students[0])||firstMissing(students[1]);
+    feedback(null);
+    if(input)updateHelpFromInput(input,'neutral');else setHelp('neutral',exercises[ix][0]);
+  }
+},true);
+// Έλεγχος πριν μπει χαρακτήρας στα πεδία ΣΙΦΤ και ΚΑΠΣ ΛΟΚ.
+// Το κείμενο δεν μπορεί να εισαχθεί μέσω επικόλλησης ή συρσίματος.
+document.addEventListener('beforeinput',e=>{
+  if(section==='language' && (e.target===languageInput||e.target===shiftLowerInput)){
+    if(e.inputType?.startsWith('insert') && e.data){
+      const greekField=e.target===languageInput;
+      const correct=greekField?/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]+$/.test(e.data):/^[A-Za-z]+$/.test(e.data);
+      if(!correct){
+        e.preventDefault();
+        setLanguageStatus(greekField?'Στο επάνω πλαίσιο γράφουμε ελληνικά.':'Στο κάτω πλαίσιο γράφουμε αγγλικά.','wrong');
+      }
+    }
+    return;
+  }
+  if(section!=='shiftPractice' && section!=='capsPractice')return;
+  if(e.target!==languageInput && e.target!==shiftLowerInput)return;
+  if(!e.inputType?.startsWith('insert'))return;
+  if(e.inputType!=='insertText' || !e.data){e.preventDefault();return;}
+  const upper=e.target===languageInput;
+  const letter=e.data;
+  const valid=section==='shiftPractice'
+    ?(upper?/^[ΣS]$/.test(letter):/^[σs]$/.test(letter))
+    :/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(letter);
+  const shape=upper?letter===letter.toLocaleUpperCase('el')&&letter!==letter.toLocaleLowerCase('el')
+    :letter===letter.toLocaleLowerCase('el')&&letter!==letter.toLocaleUpperCase('el');
+  const correctLock=section==='shiftPractice'?!capsOn:(capsOn===upper);
+  if(!valid||!shape||!correctLock){
+    e.preventDefault();
+    if(section==='capsPractice' && !valid && /[A-Za-z]/.test(letter)){
+      wrongLanguageHint=true;
+      renderBasic();
+      setLanguageStatus('Μήπως δεν έχεις αλλάξει τη γλώσσα; Πάτησε ΑΛΤ + ΣΙΦΤ.','wrong');
+    }
+  }
+},true);
+// Ελέγχουμε τους πραγματικούς χαρακτήρες σε κάθε πλαίσιο δοκιμής ή άσκησης.
+// Αποφεύγουμε τον έλεγχο σε διαγραφές, όπου δεν πληκτρολογήθηκε νέο γράμμα.
+document.addEventListener('input',e=>{
+  const field=e.target;
+  if(!field || !(field.id==='languageInput'||field.classList?.contains('cell')))return;
+  if(e.inputType && !e.inputType.startsWith('insert'))return;
+  if(e.data)observeLanguageFromText(e.data);
+},true);
+window.addEventListener('keyup',e=>{
+  syncNumLock(e);
+  const alt=(e.key==='Alt'||e.code==='AltLeft'||e.code==='AltRight');
+  const shift=(e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight');
+  // Εφεδρική ανίχνευση όταν η αλλαγή διάταξης καταναλώνει κάποιο keydown.
+  if((alt||shift) && !comboHandled &&
+     ((e.altKey&&e.shiftKey)||(modifierKeysDown.has('Alt')&&modifierKeysDown.has('Shift')))){
+    comboHandled=true;
+    toggleLanguageIndicator();
+    if(section==='lampAlt'){lampFinished.lampAlt=true;renderBasic();}
+  }
+  if(e.key!=='CapsLock' && typeof e.getModifierState==='function')setCaps(e.getModifierState('CapsLock'));
+  if(alt)modifierKeysDown.delete('Alt');
+  if(shift)modifierKeysDown.delete('Shift');
+  if(alt||shift)comboHandled=false;
+},true);
+window.addEventListener('click',e=>{
+  if(section==='letters' && capsOn){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+sectionNav.forEach(([id,name])=>document.getElementById(id).onclick=()=>switchSection(name));
+basicDone.onclick=()=>{}; // Η πλοήγηση γίνεται μόνο από τα κουμπιά επάνω.
+document.getElementById('reset').onclick=()=>setLesson(ix);
+next.onclick=()=>{ if(ix<exercises.length-1) setLesson(ix+1); };
+document.addEventListener('keyup',e=>{ for(const st of students) st.held.delete(e.code); });
+window.addEventListener('blur',()=>{ modifierKeysDown.clear(); for(const st of students) st.held.clear(); });
+setLesson(0);
+updateLamps();
+renderBasic();
+</script>
+<script>
+/* Προαιρετική ελληνική εκφώνηση: μεταφορά από «Πληκτρολόγιο και Esc (1).html».
+   Αφορά τόσο τα φυσικά πατήματα όσο και τα οπτικά πλήκτρα· δεν αλλάζει τις ασκήσεις. */
+(function(){
+'use strict';
+const toggle=document.getElementById('keyVoiceEnabled');
+const supported=('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
+const sayNames={
+ Escape:'Εσκέιπ',PrintScreen:'Πριντ σκριν',ScrollLock:'Σκρολ λοκ',Pause:'Πάας',
+ Backquote:'Βαρεία',Digit1:'Ένα',Digit2:'Δύο',Digit3:'Τρία',Digit4:'Τέσσερα',
+ Digit5:'Πέντε',Digit6:'Έξι',Digit7:'Επτά',Digit8:'Οκτώ',Digit9:'Εννέα',Digit0:'Μηδέν',
+ Minus:'Παύλα',Equal:'Ίσον',Backspace:'Μπακσπέϊς',Tab:'Ταμπ',
+ BracketLeft:'Αριστερή αγκύλη',BracketRight:'Δεξιά αγκύλη',Backslash:'Ανάποδη κάθετος',
+ CapsLock:'Καπς λοκ',Semicolon:'Τόνος',Quote:'Απόστροφος',Enter:'Έντερ',
+ ShiftLeft:'Σίφτ',ShiftRight:'Σίφτ',Comma:'Κόμμα',Period:'Τελεία',Slash:'Κάθετος',
+ ControlLeft:'Κοντρόλ',ControlRight:'Κοντρόλ',MetaLeft:'Γουίν',MetaRight:'Γουίν',
+ AltLeft:'Αλτ',AltRight:'Αλτ',Space:'Διάστημα',ContextMenu:'Μενού',
+ ArrowUp:'Πάνω',ArrowDown:'Κάτω',ArrowLeft:'Αριστερά',ArrowRight:'Δεξιά',
+ Insert:'Ίνσερτ',Home:'Χομ',PageUp:'Πέιτζ απ',Delete:'Ντιλίτ',End:'Ενντ',
+ PageDown:'Πέιτζ ντάουν',NumLock:'Ναμ λοκ',NumpadDivide:'Κάθετος',
+ NumpadMultiply:'Επί',NumpadSubtract:'Πλην',NumpadAdd:'Συν',NumpadEnter:'Έντερ',
+ NumpadDecimal:'Τελεία',IntlBackslash:'Μικρότερο μεγαλύτερο',
+ KeyQ:'Ερωτηματικό',KeyW:'Τελικό σίγμα',KeyE:'Έψιλον',KeyR:'Ρο',KeyT:'Ταφ',
+ KeyY:'Ύψιλον',KeyU:'Θήτα',KeyI:'Γιώτα',KeyO:'Όμικρον',KeyP:'Πι',
+ KeyA:'Άλφα',KeyS:'Σίγμα',KeyD:'Δέλτα',KeyF:'Φι',KeyG:'Γάμμα',KeyH:'Ήτα',
+ KeyJ:'Ξι',KeyK:'Κάπα',KeyL:'Λάμδα',KeyZ:'Ζήτα',KeyX:'Χι',KeyC:'Ψι',
+ KeyV:'Ωμέγα',KeyB:'Βήτα',KeyN:'Νι',KeyM:'Μι'
+};
+for(let i=1;i<=12;i++)sayNames['F'+i]='Εφ '+i;
+for(let i=0;i<=9;i++)sayNames['Numpad'+i]=sayNames['Digit'+i];
+let voice=null;
+function pickVoice(){
+  if(!supported)return;
+  const voices=window.speechSynthesis.getVoices();
+  let score=-Infinity;
+  for(const v of voices){
+    if(!/^el/i.test(v.lang))continue;
+    let s=1;
+    if(/melina|μελίνα|athina|αθήνα|female|γυναικ|google|natural|aria|maria|elena|eleni|ελένη/i.test(v.name||''))s+=5;
+    if(/nikos|νίκος|stefanos|στέφανος|male|ανδρ|kostas|κώστας|giorgos/i.test(v.name||'') && !/female/i.test(v.name||''))s-=5;
+    if(s>score){score=s;voice=v;}
+  }
+}
+if(supported){pickVoice();window.speechSynthesis.addEventListener?.('voiceschanged',pickVoice);}
+else{toggle.checked=false;toggle.disabled=true;toggle.parentElement.title='Δεν υποστηρίζεται η φωνή από τον περιηγητή';}
+function speak(code){
+  if(!supported||!toggle.checked)return;
+  const word=sayNames[code];if(!word)return;
+  try{
+    window.speechSynthesis.cancel();
+    const msg=new SpeechSynthesisUtterance(word);
+    msg.lang='el-GR';if(voice)msg.voice=voice;
+    msg.rate=.95;msg.pitch=1.15;
+    window.speechSynthesis.speak(msg);
+  }catch(err){console.warn('Η εκφώνηση δεν είναι διαθέσιμη',err);}
+}
+window.keyboardVoiceSpeak=speak;
+// Capture ensures that a restricted exercise does not suppress audible naming of the key.
+document.addEventListener('keydown',event=>{if(!event.repeat)speak(event.code);},true);
+toggle.addEventListener('change',()=>{
+  if(!toggle.checked&&supported)window.speechSynthesis.cancel();
+});
+})();
+</script>
+
+<script>
+/* Το βελάκι ακολουθεί αυτόματα τις υπάρχουσες υποδείξεις (active/on).
+   Παρατηρεί τις αλλαγές χωρίς να πειράζει το χρώμα ή τη λογική των ασκήσεων. */
+(function(){
+'use strict';
+const board=document.querySelector('.keyhelp .board');
+const keyboard=document.getElementById('fullKeyboard');
+if(!board||!keyboard)return;
+const pointers=new Map();
+let frame=0;
+function reposition(){
+  frame=0;
+  const chosen=document.querySelector('.section-btn.chosen')?.id||'';
+  const isExerciseFive=document.body.classList.contains('exercise-five')||chosen==='sectionLetters';
+  const lowerFieldSelected=document.activeElement?.id==='shiftLowerInput';
+  const targetKeys=Array.from(keyboard.querySelectorAll('.full-cell .key.active, .full-cell .key.on'))
+    .filter(key=>{
+      if(!key.getClientRects().length)return false;
+      if(isExerciseFive||chosen==='sectionBackspace'||chosen==='sectionLampNum'||chosen==='sectionLanguage')return false; // Ασκήσεις 2, 4, 5 και 8: χωρίς κίτρινα 3D βέλη. Τα ποντίκια της 2 παραμένουν.
+      if(key.dataset.code==='CapsLock' && (
+        isExerciseFive ||
+        (chosen==='sectionCapsPractice' && lowerFieldSelected)
+      ))return false;
+      return true;
+    });
+  const selected=new Set(targetKeys);
+  for(const [key,marker] of pointers){
+    if(!selected.has(key)){marker.remove();pointers.delete(key);}
+  }
+  const boardBox=board.getBoundingClientRect();
+  const kbBox=keyboard.getBoundingClientRect();
+  const fontUnit=parseFloat(getComputedStyle(keyboard).getPropertyValue('--U'))||25;
+  const size=Math.max(16,Math.min(34,fontUnit*.86));
+  const gap=Math.max(10,Math.min(24,fontUnit*.45));
+  const bottomThreshold=kbBox.top + kbBox.height*0.76;
+  for(const key of targetKeys){
+    let marker=pointers.get(key);
+    if(!marker){
+      marker=document.createElement('span');
+      marker.className='key-3d-pointer';
+      marker.dataset.targetCode=key.dataset.code||'';
+      marker.setAttribute('aria-hidden','true');
+      const arrow=document.createElement('span');
+      arrow.className='pointer-arrow-glyph';
+      arrow.textContent='➤';
+      marker.appendChild(arrow);
+      pointers.set(key,marker);
+      board.appendChild(marker);
+    }
+    const r=key.getBoundingClientRect();
+    const keyCenterX=(r.left+r.right)/2;
+    const isBottomRow=r.top>=bottomThreshold;
+    let side, x, y;
+    if(isBottomRow){
+      side='bottom';
+      x=keyCenterX-boardBox.left-size/2;
+      y=kbBox.bottom-boardBox.top+gap;
+    }else if(keyCenterX < kbBox.left + kbBox.width/2){
+      side='left';
+      x=kbBox.left-boardBox.left-size-gap;
+      y=r.top-boardBox.top+(r.height-size)/2;
+    }else{
+      side='right';
+      x=kbBox.right-boardBox.left+gap;
+      y=r.top-boardBox.top+(r.height-size)/2;
+    }
+    marker.dataset.side=side;
+    marker.style.setProperty('--arrow-size',size+'px');
+    marker.style.left=Math.max(2,Math.min(boardBox.width-size-2,x))+'px';
+    marker.style.top=Math.max(2,Math.min(boardBox.height-size-2,y))+'px';
+  }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(reposition);}
+const observer=new MutationObserver(records=>{
+  if(records.some(rec=>rec.target.classList?.contains('key')))schedule();
+});
+observer.observe(keyboard,{subtree:true,attributes:true,attributeFilter:['class']});
+const ro=new ResizeObserver(schedule);
+ro.observe(board);ro.observe(keyboard);
+window.addEventListener('resize',schedule);
+document.addEventListener('focusin',event=>{
+  if(event.target.id==='languageInput'||event.target.id==='shiftLowerInput')schedule();
+});
+document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',schedule));
+window.addEventListener('load',schedule);
+schedule();
+})();
+</script>
+</body>
+</html>
