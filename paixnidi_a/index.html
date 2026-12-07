@@ -1012,8 +1012,8 @@ const languageEnglishSmile=document.getElementById('languageEnglishSmile');
 function refreshLanguageMixedSmile(){
   const upper=languageInput.value;
   const lower=document.getElementById('shiftLowerInput').value;
-  const greekUpper=/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
-  const englishLower=/[A-Za-z]/.test(lower);
+  const greekUpper=section==='language'?/[ΠΣΘ]/.test(upper):/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
+  const englishLower=section==='language'?/[πσθ]/.test(lower):/[A-Za-z]/.test(lower);
   // Άσκηση 3: κάθε πεδίο επιβραβεύεται ανεξάρτητα μόλις γραφτεί σωστό σίγμα.
   const sigmaUpper=/[ΣS]/.test(upper);
   const sigmaLower=/[σs]/.test(lower);
@@ -1159,15 +1159,15 @@ function renderBasic(){
     basicStepEl.textContent='Άσκηση 2 από 8';
     basicTitle.textContent='ΑΛΤ + ΣΙΦΤ — Δοκιμή ΑΒΓ / ABC';
     basicDescription.textContent='Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.';
-    document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Ελληνικά γράμματα:';
-    languageInput.placeholder='Γράψε ελληνικά γράμματα (ΑΒΓ...)';
-    document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Αγγλικά γράμματα:';
-    shiftLowerInput.placeholder='Γράψε αγγλικά γράμματα (ABC...)';
+    document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Κεφαλαία:';
+    languageInput.placeholder='Γράψε Π, Σ ή Θ';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Μικρά:';
+    shiftLowerInput.placeholder='Γράψε π, σ ή θ';
     languageInput.readOnly=false;
     shiftLowerInput.readOnly=false;
     shiftLowerArea.hidden=false;
     languageTrial.style.display='flex';
-    keyInstruction.textContent='Γράψε ΑΒΓ επάνω και ABC κάτω';
+    keyInstruction.textContent='Γράψε Π Σ Θ επάνω και π σ θ κάτω';
     tipicon.textContent='ΑΒΓ / ABC';
     if(!languageComboReady){keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');}
     setLanguageStatus('');
@@ -1261,13 +1261,13 @@ function basicLanguageInput(){
   const greek=(value.match(/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/g)||[]).length;
   const english=(value.match(/[A-Za-z]/g)||[]).length;
   if(section==='language'){
-    const greekUpper=/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(languageInput.value);
-    const englishLower=/[A-Za-z]/.test(shiftLowerInput.value);
+    const greekUpper=/[ΠΣΘ]/.test(languageInput.value);
+    const englishLower=/[πσθ]/.test(shiftLowerInput.value);
     if(greekUpper&&englishLower){
-      setLanguageStatus('Μπράβο! Έγραψες ελληνικά επάνω και αγγλικά κάτω. 😊','good');
+      setLanguageStatus('Μπράβο! Έγραψες σωστά και στα δύο πλαίσια. 😊','good');
     }else{
-      setLanguageStatus(greekUpper?'Τώρα γράψε αγγλικά στο κάτω πλαίσιο.':
-        englishLower?'Τώρα γράψε ελληνικά στο επάνω πλαίσιο.':
+      setLanguageStatus(greekUpper?'Τώρα γράψε π, σ ή θ στο κάτω πλαίσιο.':
+        englishLower?'Τώρα γράψε Π, Σ ή Θ στο επάνω πλαίσιο.':
         '');
     }
   }else if(section==='shiftPractice'){
@@ -1296,6 +1296,16 @@ languageInput.addEventListener('input',e=>{
     refreshLanguageMixedSmile();
   }
 });
+// Άσκηση 2: προστασία ακόμη και από αυτόματη συμπλήρωση/μη τυπική εισαγωγή.
+function enforceExerciseTwoLetters(){
+  if(section!=='language')return;
+  for(const [field,allowed] of [[languageInput,/[^ΠΣΘ]/g],[shiftLowerInput,/[^πσθ]/g]]){
+    const cleaned=field.value.replace(allowed,'');
+    if(cleaned!==field.value)field.value=cleaned;
+  }
+}
+languageInput.addEventListener('input',enforceExerciseTwoLetters);
+shiftLowerInput.addEventListener('input',enforceExerciseTwoLetters);
 languageInput.addEventListener('input',basicLanguageInput);
 shiftLowerInput.addEventListener('input',()=>{if(section==='language')basicLanguageInput();else if(section==='shiftPractice')refreshLanguageMixedSmile();});
 languageInput.addEventListener('paste',e=>{if(section==='backspace')e.preventDefault();});
@@ -1434,11 +1444,10 @@ window.addEventListener('keydown',e=>{
       languageInput.focus();
     if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
       const greekField=e.target===languageInput;
-      const correct=greekField?/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(e.key):/^[A-Za-z]$/.test(e.key);
+      const correct=greekField?/^[ΠΣΘ]$/.test(e.key):/^[πσθ]$/.test(e.key);
       if(!correct){
         e.preventDefault();
-        setLanguageStatus(greekField?'Εδώ γράφουμε ελληνικά. Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.':
-          'Εδώ γράφουμε αγγλικά. Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.','wrong');
+        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο π, σ, θ.','wrong');
       }
     }
     return;
@@ -1507,10 +1516,10 @@ document.addEventListener('beforeinput',e=>{
   if(section==='language' && (e.target===languageInput||e.target===shiftLowerInput)){
     if(e.inputType?.startsWith('insert') && e.data){
       const greekField=e.target===languageInput;
-      const correct=greekField?/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]+$/.test(e.data):/^[A-Za-z]+$/.test(e.data);
+      const correct=greekField?/^[ΠΣΘ]+$/.test(e.data):/^[πσθ]+$/.test(e.data);
       if(!correct){
         e.preventDefault();
-        setLanguageStatus(greekField?'Στο επάνω πλαίσιο γράφουμε ελληνικά.':'Στο κάτω πλαίσιο γράφουμε αγγλικά.','wrong');
+        setLanguageStatus(greekField?'Επιτρέπονται μόνο Π, Σ, Θ.':'Επιτρέπονται μόνο π, σ, θ.','wrong');
       }
     }
     return;
