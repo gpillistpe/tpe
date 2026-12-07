@@ -774,13 +774,14 @@ body.exercise-two #basicDescription{
 <header><label class="voice-toggle" title="Ελληνική εκφώνηση του πλήκτρου που πατάς"><input id="keyVoiceEnabled" type="checkbox" checked> 🔊 Ήχος πλήκτρων</label></header>
 <div class="sections" role="group" aria-label="Ασκήσεις">
 <button type="button" class="section-btn chosen" id="sectionLampAlt">1. Λαμπάκι ΑΛΤ + ΣΙΦΤ</button>
-<button type="button" class="section-btn" id="sectionLanguage">2. ΑΒΓ / ABC</button>
-<button type="button" class="section-btn" id="sectionShiftPractice">3. Μαθαίνω το ΣΙΦΤ</button>
-<button type="button" class="section-btn" id="sectionBackspace">4. Μπακσπέϊς</button>
-<button type="button" class="section-btn" id="sectionLetters">5. Α Β</button>
-<button type="button" class="section-btn" id="sectionLampCaps">6. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
-<button type="button" class="section-btn" id="sectionCapsPractice">7. Κεφαλαία / μικρά</button>
-<button type="button" class="section-btn" id="sectionLampNum">8. Λαμπάκι ΝΑΜ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionLampCapsIntro">2. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionLanguage">3. ΑΒΓ / ABC</button>
+<button type="button" class="section-btn" id="sectionShiftPractice">4. Μαθαίνω το ΣΙΦΤ</button>
+<button type="button" class="section-btn" id="sectionBackspace">5. Μπακσπέϊς</button>
+<button type="button" class="section-btn" id="sectionLetters">6. Α Β</button>
+<button type="button" class="section-btn" id="sectionLampCaps">7. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionCapsPractice">8. Κεφαλαία / μικρά</button>
+<button type="button" class="section-btn" id="sectionLampNum">9. Λαμπάκι ΝΑΜ ΛΟΚ</button>
 </div>
 <nav class="nav" aria-label="Επιλογή γράμματος"><div class="lessons" id="lessons"></div></nav>
 <section class="workspace">
@@ -978,7 +979,8 @@ function showReward(){}
 function awardIfCompleted(){}
 let ix=0;
 let section='lampAlt';
-let lampFinished={lampAlt:false,lampCaps:false,lampNum:false};
+let lampFinished={lampAlt:false,lampCapsIntro:false,lampCaps:false,lampNum:false};
+let lampCapsIntroSeenOn=false;
 let lampCapsSeenOn=false;
 let lampNumSeenOn=false;
 let basicTrialStep=0;
@@ -992,7 +994,7 @@ let capsPracticeTransitionPending=false;
 let languageComboReady=false;
 let languageTrialStart=0;
 let trialTimeout=null;
-const sectionNav=[['sectionLampAlt','lampAlt'],['sectionLanguage','language'],['sectionShiftPractice','shiftPractice'],['sectionBackspace','backspace'],['sectionLetters','letters'],['sectionLampCaps','lampCaps'],['sectionCapsPractice','capsPractice'],['sectionLampNum','lampNum']];
+const sectionNav=[['sectionLampAlt','lampAlt'],['sectionLampCapsIntro','lampCapsIntro'],['sectionLanguage','language'],['sectionShiftPractice','shiftPractice'],['sectionBackspace','backspace'],['sectionLetters','letters'],['sectionLampCaps','lampCaps'],['sectionCapsPractice','capsPractice'],['sectionLampNum','lampNum']];
 const basicStepEl=document.getElementById('basicStep');
 const basicTitle=document.getElementById('basicTitle');
 const basicDescription=document.getElementById('basicDescription');
@@ -1076,7 +1078,7 @@ function observeLanguageFromText(value){
   if(languageIndicator!==greek){languageIndicator=greek;updateLamps();}
 }
 function updateLamps(){
-  const capsTraining=(section==='lampCaps'||section==='capsPractice');
+  const capsTraining=(section==='lampCapsIntro'||section==='lampCaps'||section==='capsPractice');
   for(const [id,on] of [['numLamp',numOn],['bigNumLamp',numOn],['capsLamp',capsOn],['bigCapsLamp',capsOn],['langLamp',languageIndicator],['bigLangLamp',languageIndicator]]){
     const node=document.getElementById(id);
     if(!node)continue;
@@ -1145,18 +1147,26 @@ function renderBasic(){
   shiftLowerArea.hidden=true;
   lampTraining.style.display='none';
   lampTraining.querySelectorAll('[data-lamp-step]').forEach((el,i)=>{
-    el.style.display= i===({lampAlt:0,lampCaps:1,lampNum:2}[section])?'flex':'none';
+    el.style.display= i===({lampAlt:0,lampCapsIntro:1,lampCaps:1,lampNum:2}[section])?'flex':'none';
   });
   if(section==='lampAlt'){
-    basicStepEl.textContent='Άσκηση 1 από 8';
+    basicStepEl.textContent='Άσκηση 1 από 9';
     basicTitle.textContent='Λαμπάκι ΑΛΤ + ΣΙΦΤ';
     basicDescription.textContent='Πάτησε μαζί ΑΛΤ + ΣΙΦΤ. Παρατήρησε το τρίτο λαμπάκι στην εικόνα του πληκτρολογίου. Πάτησε ξανά τα δύο πλήκτρα για να δεις τι κάνουν.';
     keyInstruction.textContent=lampFinished.lampAlt?'⭐ Μπράβο! Πάτησες ΑΛΤ + ΣΙΦΤ':'ΑΛΤ + ΣΙΦΤ (αλλαγή γλώσσας)';
     tipicon.textContent=lampFinished.lampAlt?'⭐':'💡';
     keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');
     basicDone.style.display=lampFinished.lampAlt?'inline-block':'none';
+  }else if(section==='lampCapsIntro'){
+    basicStepEl.textContent='Άσκηση 2 από 9';
+    basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
+    basicDescription.textContent='Πάτησε το ΚΑΠΣ ΛΟΚ. Παρατήρησε το δεύτερο λαμπάκι στην εικόνα του πληκτρολογίου. Πάτησέ το ξανά για να δεις πώς ανάβει και σβήνει.';
+    keyInstruction.textContent=lampFinished.lampCapsIntro?'⭐ Μπράβο! Άναψες και έσβησες το ΚΑΠΣ ΛΟΚ':(capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΚΑΠΣ ΛΟΚ (άναψε το λαμπάκι)');
+    tipicon.textContent=lampFinished.lampCapsIntro?'⭐':'💡';
+    keyEls.caps.classList.add('active');
+    basicDone.style.display=lampFinished.lampCapsIntro?'inline-block':'none';
   }else if(section==='language'){
-    basicStepEl.textContent='Άσκηση 2 από 8';
+    basicStepEl.textContent='Άσκηση 3 από 9';
     basicTitle.textContent='ΑΛΤ + ΣΙΦΤ — Δοκιμή ΑΒΓ / ABC';
     basicDescription.textContent='Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.';
     document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Κεφαλαία:';
@@ -1172,7 +1182,7 @@ function renderBasic(){
     if(!languageComboReady){keyEls.alt.classList.add('active');keyEls.shift.classList.add('active','active-delay');}
     setLanguageStatus('');
   }else if(section==='shiftPractice'){
-    basicStepEl.textContent='Άσκηση 3 από 8';
+    basicStepEl.textContent='Άσκηση 4 από 9';
     basicTitle.textContent='Μαθαίνω το ΣΙΦΤ';
     basicDescription.textContent='Γράψε πολλά Σ ή σ και πολλά S. Στο επάνω πλαίσιο γράψε κεφαλαία Σ και S με ΣΙΦΤ. Στο κάτω γράψε μικρά σ και s χωρίς ΣΙΦΤ.';
     document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία Σ και S (με ΣΙΦΤ):';
@@ -1194,7 +1204,7 @@ function renderBasic(){
     setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':
       'Γράψε Σ ή S επάνω και σ ή s κάτω.');
   }else if(section==='lampCaps'){
-    basicStepEl.textContent='Άσκηση 6 από 8';
+    basicStepEl.textContent='Άσκηση 7 από 9';
     basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
     basicDescription.textContent='Πάτησε ΚΑΠΣ ΛΟΚ για να ανάψει το δεύτερο λαμπάκι και πάτησέ το ξανά για να σβήσει.';
     keyInstruction.textContent=lampFinished.lampCaps?'⭐ Μπράβο! Το λαμπάκι έσβησε':(capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΚΑΠΣ ΛΟΚ (άναψε το λαμπάκι)');
@@ -1202,7 +1212,7 @@ function renderBasic(){
     keyEls.caps.classList.add('active');
     basicDone.style.display=lampFinished.lampCaps?'inline-block':'none';
   }else if(section==='capsPractice'){
-    basicStepEl.textContent='Άσκηση 7 από 8';
+    basicStepEl.textContent='Άσκηση 8 από 9';
     basicTitle.textContent='ΚΑΠΣ ΛΟΚ — Κεφαλαία και μικρά';
     basicDescription.textContent='Άναψε το ΚΑΠΣ ΛΟΚ και γράψε όσα κεφαλαία ελληνικά γράμματα θέλεις στο επάνω πλαίσιο. Σβήσε το ΚΑΠΣ ΛΟΚ και γράψε όσα μικρά θέλεις στο κάτω πλαίσιο, χωρίς ΣΙΦΤ.';
     document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία γράμματα (με ΚΑΠΣ ΛΟΚ):';
@@ -1223,7 +1233,7 @@ function renderBasic(){
       'Γράψε μικρά στο κάτω πλαίσιο ή άναψε το ΚΑΠΣ ΛΟΚ για κεφαλαία.',
       wrongLanguageHint?'wrong':'');
   }else if(section==='lampNum'){
-    basicStepEl.textContent='Άσκηση 8 από 8';
+    basicStepEl.textContent='Άσκηση 9 από 9';
     basicTitle.textContent='Λαμπάκι ΝΑΜ ΛΟΚ';
     basicDescription.textContent='Πάτησε ΝΑΜ ΛΟΚ για να ανάψει το πρώτο λαμπάκι, και πάτησέ το ξανά για να σβήσει. Αν δεν υπάρχει πλήκτρο ΝΑΜ ΛΟΚ, μπορείς να προχωρήσεις.';
     keyInstruction.textContent=lampFinished.lampNum?'⭐ Μπράβο! Το λαμπάκι έσβησε':(numOn?'ΝΑΜ ΛΟΚ (σβήσε το λαμπάκι)':'ΝΑΜ ΛΟΚ (άναψε το λαμπάκι)');
@@ -1232,7 +1242,7 @@ function renderBasic(){
     basicDone.textContent=lampFinished.lampNum?'Επόμενη άσκηση ➜':'Δεν έχω ΝΑΜ ΛΟΚ — Συνέχεια ➜';
     if(keyEls.num)keyEls.num.classList.add('active');
   }else if(section==='backspace'){
-    basicStepEl.textContent='Άσκηση 4 από 8';
+    basicStepEl.textContent='Άσκηση 5 από 9';
     basicTitle.textContent=backspaceDone?'⭐ Μπράβο!':'Μαθαίνω το ΜΠΑΚΣΠΕΪΣ';
     basicDescription.textContent=backspaceDone?'Έσβησες όλα τα γράμματα!':'Σβήσε όλα τα γράμματα, ένα-ένα, πατώντας ΜΠΑΚΣΠΕΪΣ.';
     keyInstruction.textContent=backspaceDone?'⭐ Μπράβο!':'ΜΠΑΚΣΠΕΪΣ (σβήνει το προηγούμενο γράμμα)';
@@ -1323,8 +1333,9 @@ function switchSection(to){
   document.body.classList.toggle('exercise-five',to==='letters');
   document.body.classList.toggle('keyboard-backspace-mode',to==='backspace');
   sectionNav.forEach(([id,name])=>document.getElementById(id).classList.toggle('chosen',to===name));
-  if(to==='lampAlt'||to==='lampCaps'||to==='lampNum'){
+  if(to==='lampAlt'||to==='lampCapsIntro'||to==='lampCaps'||to==='lampNum'){
     if(to==='lampAlt')lampFinished.lampAlt=false;
+    if(to==='lampCapsIntro'){lampFinished.lampCapsIntro=false;lampCapsIntroSeenOn=capsOn;}
     if(to==='lampCaps'){lampFinished.lampCaps=false;lampCapsSeenOn=capsOn;}
     if(to==='lampNum'){lampFinished.lampNum=false;lampNumSeenOn=numOn;}
     renderBasic();
@@ -1355,6 +1366,11 @@ function setCaps(on){
   capsOn=on;
   document.body.classList.toggle('caps-locked',on);
   updateLamps();
+  if(section==='lampCapsIntro'){
+    if(on)lampCapsIntroSeenOn=true;
+    if(!on && lampCapsIntroSeenOn)lampFinished.lampCapsIntro=true;
+    renderBasic();return;
+  }
   if(section==='lampCaps'){
     if(on)lampCapsSeenOn=true;
     if(!on && lampCapsSeenOn)lampFinished.lampCaps=true;
@@ -1430,7 +1446,7 @@ window.addEventListener('keydown',e=>{
     if(!['Alt','Shift','CapsLock','NumLock'].includes(e.key))e.preventDefault();
     return;
   }
-  if(section==='lampCaps'||section==='lampNum'){
+  if(section==='lampCapsIntro'||section==='lampCaps'||section==='lampNum'){
     if(!['Alt','Shift','CapsLock','NumLock'].includes(e.key))e.preventDefault();
     return;
   }
