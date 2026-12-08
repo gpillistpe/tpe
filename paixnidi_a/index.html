@@ -848,6 +848,13 @@ body:has(#sectionShiftPractice.chosen) #greekClickGuide .click-guide-arrow,
 body:has(#sectionShiftLower.chosen) #englishClickGuide .click-guide-arrow{display:none!important}
 body:has(#sectionShiftPractice.chosen) #greekClickGuide,
 body:has(#sectionShiftLower.chosen) #englishClickGuide{flex-basis:28px;width:28px}
+/* Exercise 9: orange Caps Lock key in both states. */
+body:has(#sectionLampCaps.chosen) .keyhelp .board .key[data-code="CapsLock"]{
+  background:#ffad42!important;border-color:#c87315!important;color:#382207!important;animation:none!important;
+}
+body.caps-locked:has(#sectionLampCaps.chosen) .keyhelp .board .key[data-code="CapsLock"]{
+  background:#ff922b!important;box-shadow:0 0 8px #ff9f43!important;
+}
 </style>
 </head>
 <body>
