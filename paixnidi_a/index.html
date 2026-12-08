@@ -843,8 +843,8 @@ body:has(#sectionShiftLower.chosen) .keyhelp .board{overflow:visible}
 <button type="button" class="section-btn" id="sectionLampCapsIntro">2. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
 <button type="button" class="section-btn" id="sectionLanguage">3. Ελληνικά</button>
 <button type="button" class="section-btn" id="sectionLanguageEnglish">4. Αγγλικά</button>
-<button type="button" class="section-btn" id="sectionShiftPractice">5. ΣΙΦΤ — Κεφαλαίο Σ</button>
-<button type="button" class="section-btn" id="sectionShiftLower">6. Χωρίς ΣΙΦΤ — Μικρό σ</button>
+<button type="button" class="section-btn" id="sectionShiftPractice">5. ΣΙΦΤ — Κεφαλαία γράμματα</button>
+<button type="button" class="section-btn" id="sectionShiftLower">6. Χωρίς ΣΙΦΤ — Μικρά γράμματα</button>
 <button type="button" class="section-btn" id="sectionBackspace">7. Μπακσπέϊς</button>
 <button type="button" class="section-btn" id="sectionLetters">8. Α Β</button>
 <button type="button" class="section-btn" id="sectionLampCaps">9. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
@@ -1101,12 +1101,12 @@ function refreshLanguageMixedSmile(){
   const greekUpper=(section==='language'||section==='languageEnglish')?/[Α-Ωα-ωΆΈΉΊΌΎΏΪΫάέήίόύώϊϋΐΰ]/.test(upper):/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
   const englishLower=(section==='language'||section==='languageEnglish')?/[A-Za-z]/.test(lower):/[A-Za-z]/.test(lower);
   // Άσκηση 3: κάθε πεδίο επιβραβεύεται ανεξάρτητα μόλις γραφτεί σωστό σίγμα.
-  const sigmaUpper=/Σ/.test(upper);
-  const sigmaLower=/σ/.test(lower);
+  const sigmaUpper=/[A-ZΑ-ΩΆΈΉΊΌΎΏΪΫ]/.test(upper);
+  const sigmaLower=/[a-zα-ωάέήίόύώϊϋΐΰ]/.test(lower);
   languageMixedSmile.hidden=(section==='language'||section==='languageEnglish')?!greekUpper:(section==='shiftPractice'||section==='shiftLower')?!sigmaUpper:section==='backspace'?!backspaceHadSuccess:true;
   languageEnglishSmile.hidden=(section==='language'||section==='languageEnglish')?!englishLower:(section==='shiftPractice'||section==='shiftLower')?!sigmaLower:true;
-  languageMixedSmile.setAttribute('aria-label',section==='backspace'?'Μπράβο! Διέγραψες σωστά με το ΜΠΑΚΣΠΕΪΣ':(section==='shiftPractice'||section==='shiftLower')?'Μπράβο! Έγραψες σωστό κεφαλαίο Σ':'Μπράβο! Έγραψες ελληνικό γράμμα');
-  languageEnglishSmile.setAttribute('aria-label',(section==='shiftPractice'||section==='shiftLower')?'Μπράβο! Έγραψες σωστό μικρό σ':'Μπράβο! Έγραψες αγγλικό γράμμα');
+  languageMixedSmile.setAttribute('aria-label',section==='backspace'?'Μπράβο! Διέγραψες σωστά με το ΜΠΑΚΣΠΕΪΣ':(section==='shiftPractice'||section==='shiftLower')?'Μπράβο! Έγραψες κεφαλαίο γράμμα':'Μπράβο! Έγραψες ελληνικό γράμμα');
+  languageEnglishSmile.setAttribute('aria-label',(section==='shiftPractice'||section==='shiftLower')?'Μπράβο! Έγραψες μικρό γράμμα':'Μπράβο! Έγραψες αγγλικό γράμμα');
 }
 const shiftLowerArea=document.getElementById('shiftLowerArea');
 const shiftLowerInput=document.getElementById('shiftLowerInput');
@@ -1279,21 +1279,20 @@ function renderBasic(){
   }else if((section==='shiftPractice'||section==='shiftLower')){
     const upper=section==='shiftPractice';
     basicStepEl.textContent=upper?'Άσκηση 5 από 11':'Άσκηση 6 από 11';
-    basicTitle.textContent=upper?'ΣΙΦΤ — Κεφαλαίο Σ':'Χωρίς ΣΙΦΤ — Μικρό σ';
-    basicDescription.textContent=upper?'Κράτησε πατημένο το ΣΙΦΤ και γράψε Σ.':'Χωρίς να πατάς το ΣΙΦΤ, γράψε σ.';
-    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαίο Σ';
-    document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρό σ';
-    languageInput.placeholder='Γράψε Σ';
-    shiftLowerInput.placeholder='Γράψε σ';
+    basicTitle.textContent=upper?'ΣΙΦΤ — Κεφαλαία γράμματα':'Χωρίς ΣΙΦΤ — Μικρά γράμματα';
+    basicDescription.textContent=upper?'Κράτησε πατημένο το ΣΙΦΤ και γράψε κεφαλαία ελληνικά ή αγγλικά γράμματα.':'Χωρίς να πατάς το ΣΙΦΤ, γράψε μικρά ελληνικά ή αγγλικά γράμματα.';
+    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία γράμματα';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρά γράμματα';
+    languageInput.placeholder='Γράψε κεφαλαία';
+    shiftLowerInput.placeholder='Γράψε μικρά';
     shiftLowerArea.hidden=upper;
     languageTrial.style.display='flex';
-    languageInput.readOnly=capsOn;
-    shiftLowerInput.readOnly=capsOn;
-    keyInstruction.textContent=capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':upper?'ΣΙΦΤ + Σ':'σ χωρίς ΣΙΦΤ';
-    tipicon.textContent=upper?'⇧':'σ';
-    if(capsOn)keyEls.caps.classList.add('active');
-    else if(upper)keyEls.shift.classList.add('active');
-    setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':upper?'Γράψε Σ.':'Γράψε σ.');
+    languageInput.readOnly=false;
+    shiftLowerInput.readOnly=false;
+    keyInstruction.textContent=upper?'ΣΙΦΤ + γράμμα':'Μικρά γράμματα χωρίς ΣΙΦΤ';
+    tipicon.textContent=upper?'⇧':'α';
+    if(upper)keyEls.shift.classList.add('active');
+    setLanguageStatus(upper?'Γράψε κεφαλαία.':'Γράψε μικρά.');
   }else if(section==='lampCaps'){
     basicStepEl.textContent='Άσκηση 9 από 11';
     basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
@@ -1436,7 +1435,7 @@ function switchSection(to){
     fieldClicked[to].greek=false;fieldClicked[to].english=false;
     shiftPracticeStep=0;shiftPracticeAccepted=0;shiftAccepting=false;
     wrongLanguageHint=false;
-    languageInput.value='';shiftLowerInput.value='';renderBasic();if(!capsOn)(to==='shiftPractice'?languageInput:shiftLowerInput).focus();
+    languageInput.value='';shiftLowerInput.value='';renderBasic();(to==='shiftPractice'?languageInput:shiftLowerInput).focus();
   }else if(to==='capsPractice'){
     fieldClicked.capsPractice.greek=false;fieldClicked.capsPractice.english=false;
     capsPracticeStep=0;languageInput.value='';shiftLowerInput.value='';renderBasic();(capsOn?languageInput:shiftLowerInput).focus();
@@ -1561,14 +1560,12 @@ window.addEventListener('keydown',e=>{
   if((section==='shiftPractice'||section==='shiftLower')){
     if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
       const upper=e.target===languageInput;
-      const validSigma=upper?/^Σ$/.test(e.key):/^σ$/.test(e.key);
-      if(capsOn || e.shiftKey!==upper || !validSigma){
+      const validSigma=upper?/^[A-ZΑ-ΩΆΈΉΊΌΎΏΪΫ]$/.test(e.key):/^[a-zα-ωάέήίόύώϊϋΐΰ]$/.test(e.key);
+      if(!validSigma){
         e.preventDefault();
-        setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':upper?
-          'Κράτησε το ΣΙΦΤ και γράψε Σ.':
-          'Άφησε το ΣΙΦΤ και γράψε σ.','wrong');
+        setLanguageStatus(upper?'Γράψε κεφαλαία γράμματα.':'Γράψε μικρά γράμματα.');
       }else{
-        setLanguageStatus('Μπράβο! Συνέχισε με το σίγμα!','good');
+        setLanguageStatus('Μπράβο! Συνέχισε!','good');
       }
     }
     return;
@@ -1637,11 +1634,11 @@ document.addEventListener('beforeinput',e=>{
   const upper=e.target===languageInput;
   const letter=e.data;
   const valid=(section==='shiftPractice'||section==='shiftLower')
-    ?(upper?/^Σ$/.test(letter):/^σ$/.test(letter))
+    ?(upper?/^[A-ZΑ-ΩΆΈΉΊΌΎΏΪΫ]$/.test(letter):/^[a-zα-ωάέήίόύώϊϋΐΰ]$/.test(letter))
     :/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(letter);
   const shape=upper?letter===letter.toLocaleUpperCase('el')&&letter!==letter.toLocaleLowerCase('el')
     :letter===letter.toLocaleLowerCase('el')&&letter!==letter.toLocaleUpperCase('el');
-  const correctLock=(section==='shiftPractice'||section==='shiftLower')?!capsOn:(capsOn===upper);
+  const correctLock=(section==='shiftPractice'||section==='shiftLower')?true:(capsOn===upper);
   if(!valid||!shape||!correctLock){
     e.preventDefault();
     if(section==='capsPractice' && !valid && /[A-Za-z]/.test(letter)){
