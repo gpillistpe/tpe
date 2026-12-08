@@ -860,6 +860,8 @@ body:has(#sectionCapsPractice.chosen) #languageTrial label[for="languageInput"],
 body:has(#sectionCapsPractice.chosen) #languageTrial label[for="shiftLowerInput"]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 /* Exercise 2: remove the decorative bulb below the instructions, retaining the success star. */
 body:has(#sectionLampCapsIntro.chosen) #tipicon:empty{display:none!important}
+/* Exercise 9: hide empty decorative icon, retain success star. */
+body:has(#sectionLampCaps.chosen) #tipicon:empty{display:none!important}
 </style>
 </head>
 <body>
@@ -1325,7 +1327,7 @@ function renderBasic(){
     basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
     basicDescription.textContent='Πάτησε ΚΑΠΣ ΛΟΚ για να ανάψει το δεύτερο λαμπάκι και πάτησέ το ξανά για να σβήσει.';
     keyInstruction.textContent=lampFinished.lampCaps?'⭐ Μπράβο! Το λαμπάκι έσβησε':(capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΚΑΠΣ ΛΟΚ (άναψε το λαμπάκι)');
-    tipicon.textContent=lampFinished.lampCaps?'⭐':'💡';
+    tipicon.textContent=lampFinished.lampCaps?'⭐':'';
     keyEls.caps.classList.add('active');
     basicDone.style.display=lampFinished.lampCaps?'inline-block':'none';
   }else if(section==='capsPractice'){
