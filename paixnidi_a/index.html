@@ -768,15 +768,24 @@ body.exercise-two #basicDescription{
   body.exercise-two .exercise2-letter-hint{flex-basis:54px;font-size:15px;letter-spacing:0}
 }
 
-/* Robot language indicator, exercise 1 only. */
+/* Robot indicators for exercises 1 and 2. */
 #languageRobot[hidden]{display:none!important}
 #languageRobot{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 auto;min-height:0}
-#languageRobot svg{display:block;width:auto;height:clamp(72px,13vh,135px);max-width:65%;overflow:visible}
+#languageRobot svg{display:block;width:auto;height:clamp(48px,8vh,85px);max-width:65%;overflow:visible}
 #languageRobot .robot-language-label{font-size:clamp(18px,2.6vw,30px);font-weight:900;color:#16416b}
 #languageRobot .robot-flag{transform-origin:110px 15px;animation:robotFlagWave 1.6s ease-in-out infinite alternate}
 @keyframes robotFlagWave{0%{transform:skewY(-5deg) scaleX(.95)}100%{transform:skewY(5deg) scaleX(1)}}
 #languageRobot[data-lang="el"] .robot-en,#languageRobot[data-lang="en"] .robot-el{display:none}
 @media(prefers-reduced-motion:reduce){#languageRobot .robot-flag{animation:none}}
+#capsRobot[hidden]{display:none!important}
+#capsRobot{display:flex;align-items:center;justify-content:center;gap:8px;min-height:0;width:100%}
+#capsRobot svg{height:clamp(55px,10vh,100px);width:auto;max-width:55%}
+#capsRobotLabel{font-size:clamp(15px,2vw,24px);font-weight:900;color:#16416b}
+#capsRobot .caps-robot-light{fill:#8997a4;stroke:#53616c;stroke-width:3}
+#capsRobot[data-on="true"] .caps-robot-light{fill:#ffb32b;stroke:#ac650b;filter:drop-shadow(0 0 6px #ffae26)}
+body.robot-caps-exercise #capsLamp{outline:2px solid #e67e00;outline-offset:3px}
+body.robot-caps-exercise .keyboard-lamps .lamp-item:nth-child(2){position:relative}
+body.robot-caps-exercise .keyboard-lamps .lamp-item:nth-child(2)::after{content:'▲';position:absolute;top:100%;left:50%;transform:translateX(-50%);color:#e67e00;font-size:clamp(12px,1.4vw,18px);line-height:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -815,6 +824,10 @@ body.exercise-two #basicDescription{
 <defs><linearGradient id="lrMetal" x2="0" y2="1"><stop stop-color="#f2f7fc"/><stop offset="1" stop-color="#8da8c3"/></linearGradient></defs>
 <g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9" stroke-linecap="round"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="url(#lrMetal)"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><circle cx="44" cy="40" r="5" fill="#75efff" stroke="none"/><circle cx="68" cy="40" r="5" fill="#75efff" stroke="none"/><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="url(#lrMetal)"/><path d="M34 70 20 80 13 68M77 72 92 62 105 53" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><path d="M110 10v102" stroke="#735638" stroke-width="4" stroke-linecap="round"/><circle cx="109" cy="53" r="7" fill="#c6d9e8"/></g>
 <g class="robot-flag"><g class="robot-el"><rect x="110" y="15" width="90" height="54" fill="white"/><path d="M110 18h90m-90 12h90m-90 12h90m-90 12h90m-90 12h90" stroke="#0d5eaf" stroke-width="6"/><rect x="110" y="15" width="30" height="30" fill="#0d5eaf"/><path d="M125 15v30m-15-15h30" stroke="white" stroke-width="6"/></g><g class="robot-en"><rect x="110" y="15" width="90" height="54" fill="white"/><path d="M155 15v54m-45-27h90" stroke="#ce1126" stroke-width="12"/></g><rect x="110" y="15" width="90" height="54" fill="none" stroke="#365775" stroke-width=".8"/></g></svg><span class="robot-language-label" id="robotLanguageLabel">Αγγλικά</span></div>
+      <div id="capsRobot" data-on="false" hidden role="status" aria-live="polite">
+<svg viewBox="0 0 210 120" aria-hidden="true">
+<g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="#b9cddd"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><circle cx="44" cy="40" r="5" fill="#75efff" stroke="none"/><circle cx="68" cy="40" r="5" fill="#75efff" stroke="none"/><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="#b9cddd"/><path d="M34 70 20 80 13 68M77 72 98 62 126 36" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><circle cx="126" cy="36" r="7" fill="#c6d9e8"/></g>
+<rect x="139" y="7" width="53" height="99" rx="12" fill="#dbe5ed" stroke="#637889" stroke-width="2"/><circle class="caps-robot-light" cx="165.5" cy="33" r="13"/><text x="165.5" y="66" text-anchor="middle" font-size="18" font-weight="bold" fill="#23465e">2</text><text x="165.5" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#23465e">ΚΑΠΣ</text><text x="165.5" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#23465e">ΛΟΚ</text></svg><span id="capsRobotLabel">2ο λαμπάκι: σβηστό</span></div>
       <div class="flag-trial" id="flagTrial">
         <div class="flag-box" id="flagBox">⌨️</div>
         <div class="flag-label" id="flagLabel">Πάτησε ΑΛΤ + ΣΙΦΤ ή ΚΑΠΣ ΛΟΚ.</div>
@@ -1093,6 +1106,10 @@ function observeLanguageFromText(value){
   if(languageIndicator!==greek){languageIndicator=greek;updateLamps();}
 }
 function updateLamps(){
+  const capsRobot=document.getElementById('capsRobot');
+  const showCapsRobot=section==='lampCapsIntro';
+  document.body.classList.toggle('robot-caps-exercise',showCapsRobot);
+  capsRobot.hidden=!showCapsRobot;capsRobot.dataset.on=String(capsOn);document.getElementById('capsRobotLabel').textContent=capsOn?'2ο λαμπάκι: αναμμένο':'2ο λαμπάκι: σβηστό';
   const robot=document.getElementById('languageRobot');
   if(robot){robot.hidden=section!=='lampAlt';robot.dataset.lang=languageIndicator?'el':'en';document.getElementById('robotLanguageLabel').textContent=languageIndicator?'Ελληνικά':'Αγγλικά';}
   const capsTraining=(section==='lampCapsIntro'||section==='lampCaps'||section==='capsPractice');
@@ -1345,6 +1362,9 @@ function switchSection(to){
   clearTimeout(trialTimeout); trialTimeout=null;
   wrongLanguageHint=false;
   section=to;
+  document.getElementById('languageRobot').hidden=to!=='lampAlt';
+  document.getElementById('capsRobot').hidden=to!=='lampCapsIntro';
+  document.body.classList.toggle('robot-caps-exercise',to==='lampCapsIntro');
   document.body.classList.toggle('basic',to!=='letters');
   document.body.classList.toggle('exercise-two',to==='language');
   document.body.classList.toggle('exercise-five',to==='letters');
