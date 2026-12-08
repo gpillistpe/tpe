@@ -833,6 +833,21 @@ body:has(#sectionShiftPractice.chosen) #shiftLowerArea{display:none!important}
 body:has(#sectionShiftLower.chosen) .shift-robot-cell{position:relative}
 body:has(#sectionShiftLower.chosen) .shift-key-robot{display:block;position:absolute;z-index:14;left:0;top:50%;transform:translate(-85%,-50%);pointer-events:none}
 body:has(#sectionShiftLower.chosen) .keyhelp .board{overflow:visible}
+
+/* Remove redundant visual hints in the requested exercises only. */
+body:has(#sectionLampAlt.chosen) #tipicon,
+body:has(#sectionLanguage.chosen) #tipicon,
+body:has(#sectionLanguageEnglish.chosen) #tipicon,
+body:has(#sectionShiftLower.chosen) #tipicon{display:none!important}
+body:has(#sectionShiftPractice.chosen) #languageTrial label[for="languageInput"],
+body:has(#sectionShiftLower.chosen) #languageTrial label[for="shiftLowerInput"],
+body:has(#sectionBackspace.chosen) #languageTrial label[for="languageInput"],
+body:has(#sectionBackspace.chosen) #basicDescription,
+body:has(#sectionBackspace.chosen) #languageStatus{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+body:has(#sectionShiftPractice.chosen) #greekClickGuide .click-guide-arrow,
+body:has(#sectionShiftLower.chosen) #englishClickGuide .click-guide-arrow{display:none!important}
+body:has(#sectionShiftPractice.chosen) #greekClickGuide,
+body:has(#sectionShiftLower.chosen) #englishClickGuide{flex-basis:28px;width:28px}
 </style>
 </head>
 <body>
@@ -1279,7 +1294,7 @@ function renderBasic(){
   }else if((section==='shiftPractice'||section==='shiftLower')){
     const upper=section==='shiftPractice';
     basicStepEl.textContent=upper?'Άσκηση 5 από 11':'Άσκηση 6 από 11';
-    basicTitle.textContent=upper?'ΣΙΦΤ — Κεφαλαία γράμματα':'Χωρίς ΣΙΦΤ — Μικρά γράμματα';
+    basicTitle.textContent=upper?'ΣΙΦΤ':'Χωρίς ΣΙΦΤ';
     basicDescription.textContent=upper?'Κράτησε πατημένο το ΣΙΦΤ και γράψε κεφαλαία ελληνικά ή αγγλικά γράμματα.':'Χωρίς να πατάς το ΣΙΦΤ, γράψε μικρά ελληνικά ή αγγλικά γράμματα.';
     document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία γράμματα';
     document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρά γράμματα';
