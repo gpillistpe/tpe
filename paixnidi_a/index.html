@@ -795,6 +795,19 @@ body.robot-caps-exercise .keyboard-lamps .lamp-item:nth-child(2)::after{content:
 #languageRobot svg,#capsRobot svg{height:clamp(23px,4.2vh,36px);width:auto;max-width:none;overflow:visible}
 #languageRobot .robot-language-label,#capsRobotLabel{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body.robot-caps-exercise .keyboard-lamps .lamp-item:nth-child(2)::after{content:none}
+
+/* Orange blinking Caps Lock key in exercise 2 only. */
+body.robot-caps-exercise .keyhelp .board .key[data-code="CapsLock"]{
+  animation:capsIntroOrange 1.2s ease-in-out infinite!important;
+  border-color:#c87315!important;
+}
+@keyframes capsIntroOrange{
+  0%,100%{background:#ffdfaa;box-shadow:0 2px 0 #b46c22}
+  50%{background:#ff922b;box-shadow:0 0 10px 3px #ff9f43}
+}
+@media(prefers-reduced-motion:reduce){
+ body.robot-caps-exercise .keyhelp .board .key[data-code="CapsLock"]{animation:none!important;background:#ffb454}
+}
 </style>
 </head>
 <body>
