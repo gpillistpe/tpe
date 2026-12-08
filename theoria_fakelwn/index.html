@@ -1358,6 +1358,12 @@
     }
 
   </style>
+<script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("load", function () {
+      if (!window.location.hash && !document.querySelector("#startGameButton:disabled")) window.scrollTo({top:0,left:0,behavior:"instant"});
+    }, {once:true});
+  </script>
 </head>
 <body>
 <div aria-label="Χειριστήρια πλήρους οθόνης" class="fullscreen-controls">
@@ -18541,7 +18547,7 @@ document.getElementById('checkTaskButton').onclick=checkTask;document.getElement
         '</div>';
       doc.body.appendChild(theoryOverlay);
       const startBtn = theoryOverlay.querySelector('.guided-theory-start');
-      if (startBtn) startBtn.focus();
+      if (startBtn && iframe.getBoundingClientRect().top < window.innerHeight && iframe.getBoundingClientRect().bottom > 0) startBtn.focus({ preventScroll: true });
       theoryOverlay.addEventListener('click', function(e) {
         const btn = e.target.closest && e.target.closest('.guided-theory-start');
         if (!btn) return;
