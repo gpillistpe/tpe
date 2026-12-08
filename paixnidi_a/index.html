@@ -812,7 +812,7 @@ body.exercise-two .language-status.wrong{color:#17436b}
 
 /* Exercise 3: fixed language mascots on the right of each input. */
 .field-language-robot{display:none}
-body.exercise-two .field-language-robot{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;pointer-events:none}
+body.exercise-two .field-language-robot{display:none!important}
 .field-language-robot svg{display:block;height:clamp(23px,4.2vh,36px);width:auto;overflow:visible}
 .field-language-robot[data-lang="el"] .robot-en,.field-language-robot[data-lang="en"] .robot-el{display:none}
 .field-language-robot .robot-flag{transform-origin:110px 15px;animation:robotFlagWave 1.6s ease-in-out infinite alternate}
@@ -1198,7 +1198,7 @@ function updateLamps(){
   document.body.classList.toggle('robot-caps-exercise',showCapsRobot);
   capsRobot.hidden=!showCapsRobot;capsRobot.dataset.on=String(capsOn);document.getElementById('capsRobotLabel').textContent=capsOn?'2ο λαμπάκι: αναμμένο':'2ο λαμπάκι: σβηστό';
   const robot=document.getElementById('languageRobot');
-  if(robot){robot.hidden=section!=='lampAlt';robot.dataset.lang=languageIndicator?'el':'en';document.getElementById('robotLanguageLabel').textContent=languageIndicator?'Ελληνικά':'Αγγλικά';}
+  if(robot){robot.hidden=!(section==='lampAlt'||(section==='language'&&languageIndicator)||(section==='languageEnglish'&&!languageIndicator));robot.dataset.lang=languageIndicator?'el':'en';document.getElementById('robotLanguageLabel').textContent=languageIndicator?'Ελληνικά':'Αγγλικά';}
   const capsTraining=(section==='lampCapsIntro'||section==='lampCaps'||section==='capsPractice');
   for(const [id,on] of [['numLamp',numOn],['bigNumLamp',numOn],['capsLamp',capsOn],['bigCapsLamp',capsOn],['langLamp',languageIndicator],['bigLangLamp',languageIndicator]]){
     const node=document.getElementById(id);
@@ -1577,6 +1577,7 @@ window.addEventListener('keydown',e=>{
     if(e.key.length===1 && e.target!==languageInput && e.target!==shiftLowerInput)
       (section==='language'?languageInput:shiftLowerInput).focus();
     if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
+      observeLanguageFromText(e.key);
       const greekField=e.target===languageInput;
       const correct=greekField?/^[Α-Ωα-ωΆΈΉΊΌΎΏΪΫάέήίόύώϊϋΐΰ]$/.test(e.key):/^[A-Za-z]$/.test(e.key);
       if(!correct){
@@ -1647,6 +1648,7 @@ window.addEventListener('keydown',e=>{
 document.addEventListener('beforeinput',e=>{
   if((section==='language'||section==='languageEnglish') && (e.target===languageInput||e.target===shiftLowerInput)){
     if(e.inputType?.startsWith('insert') && e.data){
+      observeLanguageFromText(e.data);
       const greekField=e.target===languageInput;
       const correct=greekField?/^[Α-Ωα-ωΆΈΉΊΌΎΏΪΫάέήίόύώϊϋΐΰ]+$/.test(e.data):/^[A-Za-z]+$/.test(e.data);
       if(!correct){
