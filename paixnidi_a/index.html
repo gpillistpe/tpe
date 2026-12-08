@@ -817,6 +817,7 @@ body.exercise-two .field-language-robot{display:inline-flex;flex:0 0 auto;align-
 .field-language-robot[data-lang="el"] .robot-en,.field-language-robot[data-lang="en"] .robot-el{display:none}
 .field-language-robot .robot-flag{transform-origin:110px 15px;animation:robotFlagWave 1.6s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.field-language-robot .robot-flag{animation:none}}
+body.exercise-two #languageTrial label[for="languageInput"],body.exercise-two #languageTrial label[for="shiftLowerInput"]{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1241,9 +1242,9 @@ function renderBasic(){
     basicTitle.textContent='ΑΛΤ + ΣΙΦΤ — Δοκιμή ΑΒΓ / ABC';
     basicDescription.textContent='Άλλαξε γλώσσα με ΑΛΤ + ΣΙΦΤ.';
     document.querySelector('label[for="languageInput"]').textContent='Επάνω πλαίσιο — Ελληνικά γράμματα:';
-    languageInput.placeholder='Γράψε ελληνικά γράμματα';
+    languageInput.placeholder='Γράψε ελληνικά';
     document.querySelector('label[for="shiftLowerInput"]').textContent='Κάτω πλαίσιο — Αγγλικά γράμματα:';
-    shiftLowerInput.placeholder='Γράψε αγγλικά γράμματα';
+    shiftLowerInput.placeholder='Γράψε αγγλικά';
     languageInput.readOnly=false;
     shiftLowerInput.readOnly=false;
     shiftLowerArea.hidden=false;
