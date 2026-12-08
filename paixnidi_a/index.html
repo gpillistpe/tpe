@@ -1083,12 +1083,12 @@ function refreshLanguageMixedSmile(){
   const greekUpper=section==='language'?/[Α-Ωα-ωΆΈΉΊΌΎΏΪΫάέήίόύώϊϋΐΰ]/.test(upper):/[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]/.test(upper);
   const englishLower=section==='language'?/[A-Za-z]/.test(lower):/[A-Za-z]/.test(lower);
   // Άσκηση 3: κάθε πεδίο επιβραβεύεται ανεξάρτητα μόλις γραφτεί σωστό σίγμα.
-  const sigmaUpper=/[ΣS]/.test(upper);
-  const sigmaLower=/[σs]/.test(lower);
+  const sigmaUpper=/Σ/.test(upper);
+  const sigmaLower=/σ/.test(lower);
   languageMixedSmile.hidden=section==='language'?!greekUpper:section==='shiftPractice'?!sigmaUpper:section==='backspace'?!backspaceHadSuccess:true;
   languageEnglishSmile.hidden=section==='language'?!englishLower:section==='shiftPractice'?!sigmaLower:true;
-  languageMixedSmile.setAttribute('aria-label',section==='backspace'?'Μπράβο! Διέγραψες σωστά με το ΜΠΑΚΣΠΕΪΣ':section==='shiftPractice'?'Μπράβο! Έγραψες σωστό κεφαλαίο Σ ή S':'Μπράβο! Έγραψες ελληνικό γράμμα');
-  languageEnglishSmile.setAttribute('aria-label',section==='shiftPractice'?'Μπράβο! Έγραψες σωστό μικρό σ ή s':'Μπράβο! Έγραψες αγγλικό γράμμα');
+  languageMixedSmile.setAttribute('aria-label',section==='backspace'?'Μπράβο! Διέγραψες σωστά με το ΜΠΑΚΣΠΕΪΣ':section==='shiftPractice'?'Μπράβο! Έγραψες σωστό κεφαλαίο Σ':'Μπράβο! Έγραψες ελληνικό γράμμα');
+  languageEnglishSmile.setAttribute('aria-label',section==='shiftPractice'?'Μπράβο! Έγραψες σωστό μικρό σ':'Μπράβο! Έγραψες αγγλικό γράμμα');
 }
 const shiftLowerArea=document.getElementById('shiftLowerArea');
 const shiftLowerInput=document.getElementById('shiftLowerInput');
@@ -1256,11 +1256,11 @@ function renderBasic(){
   }else if(section==='shiftPractice'){
     basicStepEl.textContent='Άσκηση 4 από 9';
     basicTitle.textContent='Μαθαίνω το ΣΙΦΤ';
-    basicDescription.textContent='Γράψε πολλά Σ ή σ και πολλά S. Στο επάνω πλαίσιο γράψε κεφαλαία Σ και S με ΣΙΦΤ. Στο κάτω γράψε μικρά σ και s χωρίς ΣΙΦΤ.';
-    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαία Σ και S (με ΣΙΦΤ):';
-    languageInput.placeholder='Γράψε πολλά Σ ή σ και πολλά S';
-    document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρά σ και s (χωρίς ΣΙΦΤ):';
-    shiftLowerInput.placeholder='Γράψε πολλά σ και s';
+    basicDescription.textContent='Γράψε Σ στο επάνω πλαίσιο με ΣΙΦΤ και σ στο κάτω πλαίσιο χωρίς ΣΙΦΤ.';
+    document.querySelector('label[for="languageInput"]').textContent='Κεφαλαίο Σ (με ΣΙΦΤ):';
+    languageInput.placeholder='Γράψε Σ';
+    document.querySelector('label[for="shiftLowerInput"]').textContent='Μικρό σ (χωρίς ΣΙΦΤ):';
+    shiftLowerInput.placeholder='Γράψε σ';
     shiftLowerArea.hidden=false;
     languageTrial.style.display='flex';
     languageInput.readOnly=capsOn;
@@ -1274,7 +1274,7 @@ function renderBasic(){
       keyEls.shift.classList.add('active');
     }
     setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':
-      'Γράψε Σ ή S επάνω και σ ή s κάτω.');
+      'Γράψε Σ επάνω και σ κάτω.');
   }else if(section==='lampCaps'){
     basicStepEl.textContent='Άσκηση 7 από 9';
     basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
@@ -1546,14 +1546,14 @@ window.addEventListener('keydown',e=>{
   if(section==='shiftPractice'){
     if(e.key.length===1 && (e.target===languageInput || e.target===shiftLowerInput)){
       const upper=e.target===languageInput;
-      const validSigma=upper?/^[ΣS]$/.test(e.key):/^[σs]$/.test(e.key);
+      const validSigma=upper?/^Σ$/.test(e.key):/^σ$/.test(e.key);
       if(capsOn || e.shiftKey!==upper || !validSigma){
         e.preventDefault();
         setLanguageStatus(capsOn?'Σβήσε πρώτα το ΚΑΠΣ ΛΟΚ.':upper?
-          'Κράτησε το ΣΙΦΤ και γράψε Σ ή S.':
-          'Άφησε το ΣΙΦΤ και γράψε σ ή s.','wrong');
+          'Κράτησε το ΣΙΦΤ και γράψε Σ.':
+          'Άφησε το ΣΙΦΤ και γράψε σ.','wrong');
       }else{
-        setLanguageStatus('Συνέχισε με ελληνικό και αγγλικό σίγμα!','good');
+        setLanguageStatus('Μπράβο! Συνέχισε με το σίγμα!','good');
       }
     }
     return;
@@ -1622,7 +1622,7 @@ document.addEventListener('beforeinput',e=>{
   const upper=e.target===languageInput;
   const letter=e.data;
   const valid=section==='shiftPractice'
-    ?(upper?/^[ΣS]$/.test(letter):/^[σs]$/.test(letter))
+    ?(upper?/^Σ$/.test(letter):/^σ$/.test(letter))
     :/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰς]$/.test(letter);
   const shape=upper?letter===letter.toLocaleUpperCase('el')&&letter!==letter.toLocaleLowerCase('el')
     :letter===letter.toLocaleLowerCase('el')&&letter!==letter.toLocaleUpperCase('el');
