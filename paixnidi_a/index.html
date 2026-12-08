@@ -858,6 +858,8 @@ body.caps-locked:has(#sectionLampCaps.chosen) .keyhelp .board .key[data-code="Ca
 /* Exercise 10: hide redundant field labels, retaining accessible names. */
 body:has(#sectionCapsPractice.chosen) #languageTrial label[for="languageInput"],
 body:has(#sectionCapsPractice.chosen) #languageTrial label[for="shiftLowerInput"]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+/* Exercise 2: remove the decorative bulb below the instructions, retaining the success star. */
+body:has(#sectionLampCapsIntro.chosen) #tipicon:empty{display:none!important}
 </style>
 </head>
 <body>
@@ -1281,7 +1283,7 @@ function renderBasic(){
     basicTitle.textContent='Λαμπάκι ΚΑΠΣ ΛΟΚ';
     basicDescription.textContent='Πάτησε το ΚΑΠΣ ΛΟΚ. Παρατήρησε το δεύτερο λαμπάκι στην εικόνα του πληκτρολογίου. Πάτησέ το ξανά για να δεις πώς ανάβει και σβήνει.';
     keyInstruction.textContent=lampFinished.lampCapsIntro?'⭐ Μπράβο! Άναψες και έσβησες το ΚΑΠΣ ΛΟΚ':(capsOn?'ΚΑΠΣ ΛΟΚ (σβήσε το λαμπάκι)':'ΚΑΠΣ ΛΟΚ (άναψε το λαμπάκι)');
-    tipicon.textContent=lampFinished.lampCapsIntro?'⭐':'💡';
+    tipicon.textContent=lampFinished.lampCapsIntro?'⭐':'';
     keyEls.caps.classList.add('active');
     basicDone.style.display=lampFinished.lampCapsIntro?'inline-block':'none';
   }else if((section==='language'||section==='languageEnglish')){
