@@ -767,6 +767,16 @@ body.exercise-two #basicDescription{
 @media(max-width:600px){
   body.exercise-two .exercise2-letter-hint{flex-basis:54px;font-size:15px;letter-spacing:0}
 }
+
+/* Robot language indicator, exercise 1 only. */
+#languageRobot[hidden]{display:none!important}
+#languageRobot{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 auto;min-height:0}
+#languageRobot svg{display:block;width:auto;height:clamp(72px,13vh,135px);max-width:65%;overflow:visible}
+#languageRobot .robot-language-label{font-size:clamp(18px,2.6vw,30px);font-weight:900;color:#16416b}
+#languageRobot .robot-flag{transform-origin:110px 15px;animation:robotFlagWave 1.6s ease-in-out infinite alternate}
+@keyframes robotFlagWave{0%{transform:skewY(-5deg) scaleX(.95)}100%{transform:skewY(5deg) scaleX(1)}}
+#languageRobot[data-lang="el"] .robot-en,#languageRobot[data-lang="en"] .robot-el{display:none}
+@media(prefers-reduced-motion:reduce){#languageRobot .robot-flag{animation:none}}
 </style>
 </head>
 <body>
@@ -800,6 +810,11 @@ body.exercise-two #basicDescription{
         <div class="training-lamp" data-lamp-step="1"><span id="bigCapsLamp" class="big-lamp"></span><strong>2. ΚΑΠΣ ΛΟΚ</strong><small>Κεφαλαία</small></div>
         <div class="training-lamp" data-lamp-step="2"><span id="bigNumLamp" class="big-lamp"></span><strong>3. ΝΑΜ ΛΟΚ</strong><small>Αριθμητικό πληκτρολόγιο</small></div>
       </div>
+      <div id="languageRobot" data-lang="en" hidden role="status" aria-live="polite">
+<svg viewBox="0 0 210 120" aria-hidden="true">
+<defs><linearGradient id="lrMetal" x2="0" y2="1"><stop stop-color="#f2f7fc"/><stop offset="1" stop-color="#8da8c3"/></linearGradient></defs>
+<g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9" stroke-linecap="round"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="url(#lrMetal)"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><circle cx="44" cy="40" r="5" fill="#75efff" stroke="none"/><circle cx="68" cy="40" r="5" fill="#75efff" stroke="none"/><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="url(#lrMetal)"/><path d="M34 70 20 80 13 68M77 72 92 62 105 53" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><path d="M110 10v102" stroke="#735638" stroke-width="4" stroke-linecap="round"/><circle cx="109" cy="53" r="7" fill="#c6d9e8"/></g>
+<g class="robot-flag"><g class="robot-el"><rect x="110" y="15" width="90" height="54" fill="white"/><path d="M110 18h90m-90 12h90m-90 12h90m-90 12h90m-90 12h90" stroke="#0d5eaf" stroke-width="6"/><rect x="110" y="15" width="30" height="30" fill="#0d5eaf"/><path d="M125 15v30m-15-15h30" stroke="white" stroke-width="6"/></g><g class="robot-en"><rect x="110" y="15" width="90" height="54" fill="white"/><path d="M155 15v54m-45-27h90" stroke="#ce1126" stroke-width="12"/></g><rect x="110" y="15" width="90" height="54" fill="none" stroke="#365775" stroke-width=".8"/></g></svg><span class="robot-language-label" id="robotLanguageLabel">Αγγλικά</span></div>
       <div class="flag-trial" id="flagTrial">
         <div class="flag-box" id="flagBox">⌨️</div>
         <div class="flag-label" id="flagLabel">Πάτησε ΑΛΤ + ΣΙΦΤ ή ΚΑΠΣ ΛΟΚ.</div>
@@ -1078,6 +1093,8 @@ function observeLanguageFromText(value){
   if(languageIndicator!==greek){languageIndicator=greek;updateLamps();}
 }
 function updateLamps(){
+  const robot=document.getElementById('languageRobot');
+  if(robot){robot.hidden=section!=='lampAlt';robot.dataset.lang=languageIndicator?'el':'en';document.getElementById('robotLanguageLabel').textContent=languageIndicator?'Ελληνικά':'Αγγλικά';}
   const capsTraining=(section==='lampCapsIntro'||section==='lampCaps'||section==='capsPractice');
   for(const [id,on] of [['numLamp',numOn],['bigNumLamp',numOn],['capsLamp',capsOn],['bigCapsLamp',capsOn],['langLamp',languageIndicator],['bigLangLamp',languageIndicator]]){
     const node=document.getElementById(id);
@@ -1132,7 +1149,7 @@ function setDemoFlag(lang=''){
   else{flagBox.textContent='⌨️';flagLabel.textContent='Πάτησε ΑΛΤ + ΣΙΦΤ ή ΚΑΠΣ ΛΟΚ.';}
 }
 function renderBasic(){
-  if(section==='letters')return;
+  if(section==='letters'){document.getElementById('languageRobot').hidden=true;return;}
   document.body.classList.add('basic');
   document.body.classList.toggle('exercise-two',section==='language');
   placeExerciseTwoInstructions();
