@@ -862,23 +862,26 @@ body:has(#sectionCapsPractice.chosen) #languageTrial label[for="shiftLowerInput"
 body:has(#sectionLampCapsIntro.chosen) #tipicon:empty{display:none!important}
 /* Exercise 9: hide empty decorative icon, retain success star. */
 body:has(#sectionLampCaps.chosen) #tipicon:empty{display:none!important}
+/* Make exercise numbers prominent without enlarging the full button text. */
+.sections .section-btn .exercise-number{display:inline-block;font-size:1.55em;font-weight:900;line-height:1;vertical-align:-.08em;font-variant-numeric:tabular-nums}
+.basic-step{font-size:clamp(16px,2.1vw,24px)!important;font-weight:900}
 </style>
 </head>
 <body>
 <main>
 <header><label class="voice-toggle" title="Ελληνική εκφώνηση του πλήκτρου που πατάς"><input id="keyVoiceEnabled" type="checkbox" checked> 🔊 Ήχος πλήκτρων</label></header>
 <div class="sections" role="group" aria-label="Ασκήσεις">
-<button type="button" class="section-btn chosen" id="sectionLampAlt">1. Λαμπάκι ΑΛΤ + ΣΙΦΤ</button>
-<button type="button" class="section-btn" id="sectionLampCapsIntro">2. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
-<button type="button" class="section-btn" id="sectionLanguage">3. Ελληνικά</button>
-<button type="button" class="section-btn" id="sectionLanguageEnglish">4. Αγγλικά</button>
-<button type="button" class="section-btn" id="sectionShiftPractice">5. ΣΙΦΤ — Κεφαλαία γράμματα</button>
-<button type="button" class="section-btn" id="sectionShiftLower">6. Χωρίς ΣΙΦΤ — Μικρά γράμματα</button>
-<button type="button" class="section-btn" id="sectionBackspace">7. Μπακσπέϊς</button>
-<button type="button" class="section-btn" id="sectionLetters">8. Α Β</button>
-<button type="button" class="section-btn" id="sectionLampCaps">9. Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
-<button type="button" class="section-btn" id="sectionCapsPractice">10. Κεφαλαία / μικρά</button>
-<button type="button" class="section-btn" id="sectionLampNum">11. Λαμπάκι ΝΑΜ ΛΟΚ</button>
+<button type="button" class="section-btn chosen" id="sectionLampAlt"><span class="exercise-number">1.</span> Λαμπάκι ΑΛΤ + ΣΙΦΤ</button>
+<button type="button" class="section-btn" id="sectionLampCapsIntro"><span class="exercise-number">2.</span> Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionLanguage"><span class="exercise-number">3.</span> Ελληνικά</button>
+<button type="button" class="section-btn" id="sectionLanguageEnglish"><span class="exercise-number">4.</span> Αγγλικά</button>
+<button type="button" class="section-btn" id="sectionShiftPractice"><span class="exercise-number">5.</span> ΣΙΦΤ — Κεφαλαία γράμματα</button>
+<button type="button" class="section-btn" id="sectionShiftLower"><span class="exercise-number">6.</span> Χωρίς ΣΙΦΤ — Μικρά γράμματα</button>
+<button type="button" class="section-btn" id="sectionBackspace"><span class="exercise-number">7.</span> Μπακσπέϊς</button>
+<button type="button" class="section-btn" id="sectionLetters"><span class="exercise-number">8.</span> Α Β</button>
+<button type="button" class="section-btn" id="sectionLampCaps"><span class="exercise-number">9.</span> Λαμπάκι ΚΑΠΣ ΛΟΚ</button>
+<button type="button" class="section-btn" id="sectionCapsPractice"><span class="exercise-number">10.</span> Κεφαλαία / μικρά</button>
+<button type="button" class="section-btn" id="sectionLampNum"><span class="exercise-number">11.</span> Λαμπάκι ΝΑΜ ΛΟΚ</button>
 </div>
 <nav class="nav" aria-label="Επιλογή γράμματος"><div class="lessons" id="lessons"></div></nav>
 <section class="workspace">
