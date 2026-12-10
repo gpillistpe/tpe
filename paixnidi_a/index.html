@@ -1954,7 +1954,12 @@ function clear(){stop();score=0;scoreEl.textContent='0';phase='idle';elapsed=0;b
 play.addEventListener('click',start);pause.addEventListener('click',stop);reset.addEventListener('click',()=>{clear();start()});
 document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',()=>{if(section!=='lampAlt')stop()}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-window.addEventListener('blur',stop);
+// Alt alone may transfer focus to the browser menu; keep the game running.
+let altHeld=false;
+window.addEventListener('keydown',e=>{if(e.key==='Alt'||e.code==='AltLeft'||e.code==='AltRight'){altHeld=true;if(e.cancelable)e.preventDefault();}},true);
+window.addEventListener('keyup',e=>{if(e.key==='Alt'||e.code==='AltLeft'||e.code==='AltRight'){if(e.cancelable)e.preventDefault();altHeld=false;}},true);
+window.addEventListener('blur',()=>{if(!altHeld)stop();altHeld=false;});
+window.addEventListener('focus',()=>{altHeld=false;});
 new ResizeObserver(()=>{if(phase==='travel'&&active())draw()}).observe(track);
 controls();
 })();
