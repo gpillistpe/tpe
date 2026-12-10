@@ -1998,8 +1998,8 @@ let score=0,running=false,raf=0,last=0,elapsed=0,phase='idle',target='upper',bag
 const travel=8000;
 function active(){return section==='shiftPractice'&&!document.hidden}
 const alphabet=['Α'];
-let shiftHeld=false;
-function syncShift(e){shiftHeld=e.shiftKey;}
+let shiftHeld=false,alphaAccepted=false;
+function syncShift(e){shiftHeld=e.shiftKey;if(e.type==='keydown'&&!e.repeat&&running&&active()&&phase==='travel'&&e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[ΑA]$/.test(e.key)){alphaAccepted=true;}}
 window.addEventListener('keydown',syncShift,true);
 window.addEventListener('keyup',syncShift,true);
 window.addEventListener('blur',()=>{shiftHeld=false});
@@ -2007,12 +2007,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)shiftHeld=f
 function randomLetter(){const c=alphabet[Math.floor(Math.random()*alphabet.length)];return target==='upper'?c:c.toLowerCase();}
 function controls(){play.disabled=running;pause.disabled=!running;root.classList.toggle('fg-paused',!running)}
 function draw(){const end=robot.offsetLeft+robot.offsetWidth*.85,start=Math.max(end,track.clientWidth-flag.offsetWidth-5);const t=Math.min(1,elapsed/travel);flag.style.transform='translateX('+(start+(end-start)*t)+'px)'}
-function spawn(){target='upper';phase='travel';elapsed=0;robot.classList.remove('fg-faint','fg-catch');star.hidden=true;flag.textContent=randomLetter();flag.hidden=false;draw()}
-function resolve(){flag.hidden=true;elapsed=0;const hit=!capsOn&&shiftHeld===true;phase=hit?'hit':'miss';if(hit){scoreEl.textContent=String(++score);robot.classList.add('fg-catch');star.hidden=true;void star.offsetWidth;star.hidden=false;}else{robot.classList.add('fg-faint')}}
+function spawn(){alphaAccepted=false;target='upper';phase='travel';elapsed=0;robot.classList.remove('fg-faint','fg-catch');star.hidden=true;flag.textContent=randomLetter();flag.hidden=false;draw()}
+function resolve(){flag.hidden=true;elapsed=0;const hit=alphaAccepted||(!capsOn&&shiftHeld);phase=hit?'hit':'miss';if(hit){scoreEl.textContent=String(++score);robot.classList.add('fg-catch');star.hidden=true;void star.offsetWidth;star.hidden=false;}else{robot.classList.add('fg-faint')}}
 function tick(now){raf=0;if(!running||!active()){stop();return}const dt=last?Math.min(100,now-last):0;last=now;elapsed+=dt;if(phase==='travel'){draw();if(elapsed>=travel)resolve()}else if(phase==='hit'&&elapsed>=1750||phase==='miss'&&elapsed>=2300){spawn()}if(running)raf=requestAnimationFrame(tick)}
 function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;controls()}
 function start(){if(!active()||running)return;if(phase==='idle')spawn();running=true;last=0;controls();raf=requestAnimationFrame(tick)}
-function clear(){stop();score=0;scoreEl.textContent='0';phase='idle';elapsed=0;bag=[];flag.hidden=true;star.hidden=true;robot.classList.remove('fg-faint','fg-catch')}
+function clear(){stop();alphaAccepted=false;score=0;scoreEl.textContent='0';phase='idle';elapsed=0;bag=[];flag.hidden=true;star.hidden=true;robot.classList.remove('fg-faint','fg-catch')}
 play.addEventListener('click',start);pause.addEventListener('click',stop);reset.addEventListener('click',()=>{clear();start()});
 document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',()=>{if(section!=='shiftPractice')stop()}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
