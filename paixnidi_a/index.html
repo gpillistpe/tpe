@@ -867,11 +867,11 @@ body:has(#sectionLampCaps.chosen) #tipicon:empty{display:none!important}
 .basic-step{font-size:clamp(16px,2.1vw,24px)!important;font-weight:900}
 
 /* First exercise only: compact, word-free flag collection game. */
-:is(#flagRunner,#capsRunner){display:none}
-body:has(#sectionLampAlt.chosen) #flagRunner,body:has(#sectionLampCaps.chosen) #capsRunner{display:flex;flex-direction:column;flex:0 0 auto;gap:3px;width:min(940px,100%);align-self:center;border:1px solid #a9cadc;border-radius:13px;background:#f0f9ff;padding:4px 8px;overflow:hidden}
-body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) .workspace{min-height:0}
-body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) .workspace>.mid{justify-content:flex-start}
-body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) .basic-guide{padding:5px 10px;gap:2px}
+:is(#flagRunner,#capsRunner,#upperRunner,#lowerRunner){display:none}
+body:has(#sectionLampAlt.chosen) #flagRunner,body:has(#sectionLampCaps.chosen) #capsRunner,body:has(#sectionShiftPractice.chosen) #upperRunner,body:has(#sectionShiftLower.chosen) #lowerRunner{display:flex;flex-direction:column;flex:0 0 auto;gap:3px;width:min(940px,100%);align-self:center;border:1px solid #a9cadc;border-radius:13px;background:#f0f9ff;padding:4px 8px;overflow:hidden}
+body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen,#sectionShiftPractice.chosen,#sectionShiftLower.chosen) .workspace{min-height:0}
+body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen,#sectionShiftPractice.chosen,#sectionShiftLower.chosen) .workspace>.mid{justify-content:flex-start}
+body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen,#sectionShiftPractice.chosen,#sectionShiftLower.chosen) .basic-guide{padding:5px 10px;gap:2px}
 .fg-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
 .fg-score{display:flex;align-items:center;gap:5px;font:900 clamp(20px,3.8vh,32px)/1 Arial,sans-serif;color:#23465e;margin-right:12px;min-width:60px;font-variant-numeric:tabular-nums}
 .fg-controls button{width:clamp(34px,5vh,44px);height:clamp(30px,4.7vh,42px);display:grid;place-items:center;border:2px solid #507ca0;border-radius:9px;background:#fff;color:#16416b;font:900 21px/1 Arial,sans-serif;cursor:pointer;padding:0}
@@ -890,9 +890,9 @@ body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) .basic-guide{padding:5p
 .fg-flag[data-lang="el"] .fg-en,.fg-flag[data-lang="en"] .fg-el{display:none}
 .fg-star{position:absolute;left:7%;bottom:49%;z-index:4;font-size:clamp(19px,3.5vh,29px);line-height:1;pointer-events:none;animation:fgRise 1.65s ease-out forwards}
 @keyframes fgRise{0%{opacity:1;transform:translateY(0) scale(.8)}20%{opacity:1;transform:translateY(-8px) scale(1.1)}100%{opacity:0;transform:translateY(-40px) scale(.8)}}
-:is(#flagRunner,#capsRunner)[hidden],:is(#flagRunner,#capsRunner) [hidden]{display:none!important}
-:is(#flagRunner,#capsRunner).fg-paused .fg-star{animation-play-state:paused}
-@media(max-height:500px){body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) main{overflow-y:auto}body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen) .workspace{flex:1 0 auto;min-height:250px}}
+:is(#flagRunner,#capsRunner,#upperRunner,#lowerRunner)[hidden],:is(#flagRunner,#capsRunner,#upperRunner,#lowerRunner) [hidden]{display:none!important}
+:is(#flagRunner,#capsRunner,#upperRunner,#lowerRunner).fg-paused .fg-star{animation-play-state:paused}
+@media(max-height:500px){body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen,#sectionShiftPractice.chosen,#sectionShiftLower.chosen) main{overflow-y:auto}body:has(#sectionLampAlt.chosen,#sectionLampCaps.chosen,#sectionShiftPractice.chosen,#sectionShiftLower.chosen) .workspace{flex:1 0 auto;min-height:250px}}
 @media(prefers-reduced-motion:reduce){.fg-robot{transition:none}.fg-star{animation:fgRise 1.65s linear forwards}}
 .cg-letter{font:900 clamp(30px,7vh,65px)/1 Arial,'DejaVu Sans',sans-serif;color:#16416b;width:max-content;min-width:clamp(36px,7vh,66px);text-align:center;text-shadow:0 2px 0 white;padding:0 3px 2px}
 /* Exercise 2: keep the key visibly orange even during native key-state changes. */
@@ -1005,6 +1005,14 @@ body:has(#sectionLampCapsIntro.chosen) .keyhelp .board .full-cell .key[data-code
 <div class="fg-controls"><div class="fg-score" role="status" aria-live="polite" aria-label="Σκορ"><span aria-hidden="true">⭐</span><output id="cgScore">0</output></div><button id="cgPlay" type="button" aria-label="Έναρξη">▶</button><button id="cgPause" type="button" aria-label="Παύση" disabled>⏸</button><button id="cgReset" type="button" aria-label="Επανεκκίνηση">↻</button></div>
 <div id="cgTrack" class="fg-track"><div id="cgRobot" class="fg-robot"><svg viewBox="0 0 112 120" aria-hidden="true"><g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="#b9cddd"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><g class="fg-eyes" fill="#75efff" stroke="none"><circle cx="44" cy="40" r="5"/><circle cx="68" cy="40" r="5"/></g><g class="fg-closed" stroke="#75efff" stroke-width="3" stroke-linecap="round"><path d="M39 40h10M63 40h10"/></g><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="#b9cddd"/><path d="M34 70 20 80 13 68M77 72 92 62 105 53" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><circle cx="105" cy="53" r="6" fill="#c6d9e8"/></g></svg></div><div id="cgFlag" class="fg-flag cg-letter" hidden aria-label="Γράμμα"></div><div id="cgStar" class="fg-star" aria-hidden="true" hidden>⭐</div></div>
 </section>
+<section id="upperRunner" aria-label="Παιχνίδι με κεφαλαία γράμματα και ΣΙΦΤ">
+<div class="fg-controls"><div class="fg-score" role="status" aria-live="polite" aria-label="Σκορ"><span aria-hidden="true">⭐</span><output id="ugScore">0</output></div><button id="ugPlay" type="button" aria-label="Έναρξη">▶</button><button id="ugPause" type="button" aria-label="Παύση" disabled>⏸</button><button id="ugReset" type="button" aria-label="Επανεκκίνηση">↻</button></div>
+<div id="ugTrack" class="fg-track"><div id="ugRobot" class="fg-robot"><svg viewBox="0 0 112 120" aria-hidden="true"><g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="#b9cddd"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><g class="fg-eyes" fill="#75efff" stroke="none"><circle cx="44" cy="40" r="5"/><circle cx="68" cy="40" r="5"/></g><g class="fg-closed" stroke="#75efff" stroke-width="3" stroke-linecap="round"><path d="M39 40h10M63 40h10"/></g><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="#b9cddd"/><path d="M34 70 20 80 13 68M77 72 92 62 105 53" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><circle cx="105" cy="53" r="6" fill="#c6d9e8"/></g></svg></div><div id="ugFlag" class="fg-flag cg-letter" hidden aria-label="Γράμμα"></div><div id="ugStar" class="fg-star" aria-hidden="true" hidden>⭐</div></div>
+</section>
+<section id="lowerRunner" aria-label="Παιχνίδι με μικρά γράμματα χωρίς ΣΙΦΤ">
+<div class="fg-controls"><div class="fg-score" role="status" aria-live="polite" aria-label="Σκορ"><span aria-hidden="true">⭐</span><output id="lgScore">0</output></div><button id="lgPlay" type="button" aria-label="Έναρξη">▶</button><button id="lgPause" type="button" aria-label="Παύση" disabled>⏸</button><button id="lgReset" type="button" aria-label="Επανεκκίνηση">↻</button></div>
+<div id="lgTrack" class="fg-track"><div id="lgRobot" class="fg-robot"><svg viewBox="0 0 112 120" aria-hidden="true"><g stroke="#365775" stroke-width="2.5" stroke-linejoin="round"><path d="M56 19V9"/><circle cx="56" cy="7" r="4" fill="#ffb629"/><rect x="22" y="20" width="68" height="43" rx="13" fill="#b9cddd"/><rect x="30" y="27" width="52" height="29" rx="10" fill="#23465e"/><g class="fg-eyes" fill="#75efff" stroke="none"><circle cx="44" cy="40" r="5"/><circle cx="68" cy="40" r="5"/></g><g class="fg-closed" stroke="#75efff" stroke-width="3" stroke-linecap="round"><path d="M39 40h10M63 40h10"/></g><path d="M49 49q7 6 14 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="35" y="65" width="42" height="34" rx="9" fill="#73b9e8"/><rect x="43" y="73" width="26" height="12" rx="4" fill="#eaf7ff"/><path d="M38 99v13h14V99m8 0v13h14V99" fill="#b9cddd"/><path d="M34 70 20 80 13 68M77 72 92 62 105 53" fill="none" stroke="#8da8c3" stroke-width="9" stroke-linecap="round"/><circle cx="105" cy="53" r="6" fill="#c6d9e8"/></g></svg></div><div id="lgFlag" class="fg-flag cg-letter" hidden aria-label="Γράμμα"></div><div id="lgStar" class="fg-star" aria-hidden="true" hidden>⭐</div></div>
+</section>
   <div class="keyboard-credit">Πύλλης Γιώργος</div>
 </main>
 <script>
@@ -1109,7 +1117,7 @@ function resizeKeyboard(){
   const byWidth=availableWidth/(widest*1.12);
   // Έπειτα το ύψος που περισσεύει, μαζί με την οδηγία κάτω από το πληκτρολόγιο.
   const boardTop=board.getBoundingClientRect().top;
-  const runner=[document.getElementById('flagRunner'),document.getElementById('capsRunner')].find(el=>el&&el.getClientRects().length);
+  const runner=['flagRunner','capsRunner','upperRunner','lowerRunner'].map(id=>document.getElementById(id)).find(el=>el&&el.getClientRects().length);
   const bottom=runner&&runner.getClientRects().length?runner.getBoundingClientRect().top:main.getBoundingClientRect().bottom;
   const hand=document.querySelector('.hand');
   const instruction=document.getElementById('keyInstruction');
@@ -1971,6 +1979,68 @@ function start(){if(!active()||running)return;if(phase==='idle')spawn();running=
 function clear(){stop();score=0;scoreEl.textContent='0';phase='idle';elapsed=0;bag=[];flag.hidden=true;star.hidden=true;robot.classList.remove('fg-faint','fg-catch')}
 play.addEventListener('click',start);pause.addEventListener('click',stop);reset.addEventListener('click',()=>{clear();start()});
 document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',()=>{if(section!=='lampCaps')stop()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('blur',stop);
+new ResizeObserver(()=>{if(phase==='travel'&&active())draw()}).observe(track);
+controls();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const root=document.getElementById('upperRunner'),track=document.getElementById('ugTrack'),robot=document.getElementById('ugRobot'),flag=document.getElementById('ugFlag'),star=document.getElementById('ugStar'),scoreEl=document.getElementById('ugScore'),play=document.getElementById('ugPlay'),pause=document.getElementById('ugPause'),reset=document.getElementById('ugReset');
+let score=0,running=false,raf=0,last=0,elapsed=0,phase='idle',target='upper',bag=[];
+const travel=8000;
+function active(){return section==='shiftPractice'&&!document.hidden}
+const alphabet=Array.from('ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
+let shiftHeld=false;
+function syncShift(e){shiftHeld=e.shiftKey;}
+window.addEventListener('keydown',syncShift,true);
+window.addEventListener('keyup',syncShift,true);
+window.addEventListener('blur',()=>{shiftHeld=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)shiftHeld=false});
+function randomLetter(){const c=alphabet[Math.floor(Math.random()*alphabet.length)];return target==='upper'?c:c.toLowerCase();}
+function controls(){play.disabled=running;pause.disabled=!running;root.classList.toggle('fg-paused',!running)}
+function draw(){const end=robot.offsetLeft+robot.offsetWidth*.85,start=Math.max(end,track.clientWidth-flag.offsetWidth-5);const t=Math.min(1,elapsed/travel);flag.style.transform='translateX('+(start+(end-start)*t)+'px)'}
+function spawn(){target='upper';phase='travel';elapsed=0;robot.classList.remove('fg-faint','fg-catch');star.hidden=true;flag.textContent=randomLetter();flag.hidden=false;draw()}
+function resolve(){flag.hidden=true;elapsed=0;const hit=!capsOn&&shiftHeld===true;phase=hit?'hit':'miss';if(hit){scoreEl.textContent=String(++score);robot.classList.add('fg-catch');star.hidden=true;void star.offsetWidth;star.hidden=false;}else{robot.classList.add('fg-faint')}}
+function tick(now){raf=0;if(!running||!active()){stop();return}const dt=last?Math.min(100,now-last):0;last=now;elapsed+=dt;if(phase==='travel'){draw();if(elapsed>=travel)resolve()}else if(phase==='hit'&&elapsed>=1750||phase==='miss'&&elapsed>=2300){spawn()}if(running)raf=requestAnimationFrame(tick)}
+function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;controls()}
+function start(){if(!active()||running)return;if(phase==='idle')spawn();running=true;last=0;controls();raf=requestAnimationFrame(tick)}
+function clear(){stop();score=0;scoreEl.textContent='0';phase='idle';elapsed=0;bag=[];flag.hidden=true;star.hidden=true;robot.classList.remove('fg-faint','fg-catch')}
+play.addEventListener('click',start);pause.addEventListener('click',stop);reset.addEventListener('click',()=>{clear();start()});
+document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',()=>{if(section!=='shiftPractice')stop()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('blur',stop);
+new ResizeObserver(()=>{if(phase==='travel'&&active())draw()}).observe(track);
+controls();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const root=document.getElementById('lowerRunner'),track=document.getElementById('lgTrack'),robot=document.getElementById('lgRobot'),flag=document.getElementById('lgFlag'),star=document.getElementById('lgStar'),scoreEl=document.getElementById('lgScore'),play=document.getElementById('lgPlay'),pause=document.getElementById('lgPause'),reset=document.getElementById('lgReset');
+let score=0,running=false,raf=0,last=0,elapsed=0,phase='idle',target='lower',bag=[];
+const travel=8000;
+function active(){return section==='shiftLower'&&!document.hidden}
+const alphabet=Array.from('ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
+let shiftHeld=false;
+function syncShift(e){shiftHeld=e.shiftKey;}
+window.addEventListener('keydown',syncShift,true);
+window.addEventListener('keyup',syncShift,true);
+window.addEventListener('blur',()=>{shiftHeld=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)shiftHeld=false});
+function randomLetter(){const c=alphabet[Math.floor(Math.random()*alphabet.length)];return target==='upper'?c:c.toLowerCase();}
+function controls(){play.disabled=running;pause.disabled=!running;root.classList.toggle('fg-paused',!running)}
+function draw(){const end=robot.offsetLeft+robot.offsetWidth*.85,start=Math.max(end,track.clientWidth-flag.offsetWidth-5);const t=Math.min(1,elapsed/travel);flag.style.transform='translateX('+(start+(end-start)*t)+'px)'}
+function spawn(){target='lower';phase='travel';elapsed=0;robot.classList.remove('fg-faint','fg-catch');star.hidden=true;flag.textContent=randomLetter();flag.hidden=false;draw()}
+function resolve(){flag.hidden=true;elapsed=0;const hit=!capsOn&&shiftHeld===false;phase=hit?'hit':'miss';if(hit){scoreEl.textContent=String(++score);robot.classList.add('fg-catch');star.hidden=true;void star.offsetWidth;star.hidden=false;}else{robot.classList.add('fg-faint')}}
+function tick(now){raf=0;if(!running||!active()){stop();return}const dt=last?Math.min(100,now-last):0;last=now;elapsed+=dt;if(phase==='travel'){draw();if(elapsed>=travel)resolve()}else if(phase==='hit'&&elapsed>=1750||phase==='miss'&&elapsed>=2300){spawn()}if(running)raf=requestAnimationFrame(tick)}
+function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;controls()}
+function start(){if(!active()||running)return;if(phase==='idle')spawn();running=true;last=0;controls();raf=requestAnimationFrame(tick)}
+function clear(){stop();score=0;scoreEl.textContent='0';phase='idle';elapsed=0;bag=[];flag.hidden=true;star.hidden=true;robot.classList.remove('fg-faint','fg-catch')}
+play.addEventListener('click',start);pause.addEventListener('click',stop);reset.addEventListener('click',()=>{clear();start()});
+document.querySelectorAll('.section-btn').forEach(button=>button.addEventListener('click',()=>{if(section!=='shiftLower')stop()}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('blur',stop);
 new ResizeObserver(()=>{if(phase==='travel'&&active())draw()}).observe(track);
