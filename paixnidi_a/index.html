@@ -1446,7 +1446,7 @@ function basicLanguageInput(){
   if((section==='language'||section==='languageEnglish')){
     const greek=section==='language';
     const valid=greek?/[Α-Ωα-ωΆΈΉΊΌΎΏΪΫάέήίόύώϊϋΐΰ]/.test(languageInput.value):/[A-Za-z]/.test(shiftLowerInput.value);
-    setLanguageStatus(valid?'Μπράβο! 😊':'',valid?'good':'');
+    setLanguageStatus('',valid?'good':'');
   }else if((section==='shiftPractice'||section==='shiftLower')){
     return; // Δεν κλειδώνουν τα πεδία με όριο γραμμάτων.
   }else{
